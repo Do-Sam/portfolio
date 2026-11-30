@@ -2136,3 +2136,116 @@ body {
     transition: none;
   }
 }
+
+/* ============================================
+   CAROUSEL (Pushback): native swipe + arrows
+   ============================================ */
+.cs-carousel {
+  margin-top: 28px;
+}
+
+.cs-carousel-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.cs-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cs-carousel-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.cs-slide {
+  flex: 0 0 88%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+  background: #F2EEE7;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.cs-slide .cs-shot {
+  margin-top: 12px;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  object-position: top;
+}
+
+.cs-slide-step {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cs-slide figcaption {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #444;
+  margin-top: 12px;
+}
+
+.cs-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.cs-carousel-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #d9d2c7;
+  background: #F8F5F1;
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cs-carousel-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #F8F5F1;
+}
+
+.cs-carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: #F8F5F1;
+  color: var(--ink);
+  border-color: #d9d2c7;
+}
+
+.cs-carousel-count {
+  font-size: 13px;
+  color: #8a8578;
+  min-width: 40px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .cs-slide {
+    flex-basis: 92%;
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-carousel-track {
+    scroll-behavior: auto;
+  }
+}

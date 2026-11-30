@@ -227,3 +227,44 @@
   }, { threshold: 0.6 });
   stats.forEach(function (el) { counter.observe(el); });
 })();
+
+// Carousels: arrows, counter, and left/right keys on top of native swipe
+(function () {
+  document.querySelectorAll('.cs-carousel').forEach(function (carousel) {
+    const track = carousel.querySelector('.cs-carousel-track');
+    const slides = carousel.querySelectorAll('.cs-slide');
+    const prev = carousel.querySelector('[data-dir="-1"]');
+    const next = carousel.querySelector('[data-dir="1"]');
+    const count = carousel.querySelector('.cs-carousel-count');
+    if (!track || !slides.length) return;
+
+    function currentIndex() {
+      let best = 0, bestDist = Infinity;
+      slides.forEach(function (s, i) {
+        const d = Math.abs(s.offsetLeft - track.offsetLeft - track.scrollLeft);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      return best;
+    }
+    function goTo(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft });
+    }
+    function refresh() {
+      const i = currentIndex();
+      if (count) count.textContent = (i + 1) + ' / ' + slides.length;
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === slides.length - 1;
+    }
+    if (prev) prev.addEventListener('click', function () { goTo(currentIndex() - 1); });
+    if (next) next.addEventListener('click', function () { goTo(currentIndex() + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(currentIndex() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(currentIndex() - 1); }
+    });
+    let t;
+    track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(refresh, 80); }, { passive: true });
+    window.addEventListener('resize', refresh);
+    refresh();
+  });
+})();

@@ -328,8 +328,36 @@
           </div>
           <p class="cs-full-only">It's the clearest example of how my thinking evolved: design, ship, observe how the
             system actually behaves, and update my thinking, rather than assuming version one solved everything.</p>
-          <!-- TODO: "Pushback from users" carousel goes here. -->
-          <div class="cs-visual-slot">Visual coming: pushback from users (carousel)</div>
+          <!-- Pushback carousel: swipe or use the arrows; tap an image to enlarge -->
+          <div class="cs-carousel" aria-roledescription="carousel" aria-label="How Needs Review evolved">
+            <div class="cs-carousel-track" tabindex="0">
+              <figure class="cs-slide">
+                <span class="cs-slide-step">01 · The catch-all</span>
+                <img src="images/ethos/pushback-1-catch-all.png" class="cs-shot" alt="Deal jacket with a single Needs Review folder at the top of the document list" loading="lazy">
+                <figcaption>One "Needs Review" folder held everything: unidentified pages, duplicates, and real discrepancies, all at the same level.</figcaption>
+              </figure>
+              <figure class="cs-slide">
+                <span class="cs-slide-step">02 · Splitting it by task</span>
+                <img src="images/ethos/pushback-2-not-identified.png" class="cs-shot" alt="Needs Review split into Not Identified, Resolve Conflicts, and Assign to Packets tabs" loading="lazy">
+                <figcaption>First step: break review into the jobs users actually do, starting with pages the AI couldn't identify.</figcaption>
+              </figure>
+              <figure class="cs-slide">
+                <span class="cs-slide-step">03 · Resolving conflicts</span>
+                <img src="images/ethos/pushback-3-resolve-conflicts.png" class="cs-shot" alt="Resolve Conflicts screen comparing duplicate versions of a form with Keep and Archive controls" loading="lazy">
+                <figcaption>When the same form shows up more than once, users compare versions and choose what to keep.</figcaption>
+              </figure>
+              <figure class="cs-slide">
+                <span class="cs-slide-step">04 · Proposed: every status has a next step</span>
+                <img src="images/ethos/pushback-4-proposed.png" class="cs-shot" alt="Proposed document view with specific issue labels and a panel showing what each document satisfies" loading="lazy">
+                <figcaption>Each document says what's wrong ("Co-buyer signature needed"), what requirement it satisfies, and where it lives.</figcaption>
+              </figure>
+            </div>
+            <div class="cs-carousel-controls">
+              <button type="button" class="cs-carousel-btn" data-dir="-1" aria-label="Previous slide">&larr;</button>
+              <span class="cs-carousel-count" aria-live="polite">1 / 4</span>
+              <button type="button" class="cs-carousel-btn" data-dir="1" aria-label="Next slide">&rarr;</button>
+            </div>
+          </div>
         </div>
 
         <div class="cs-block" id="outcome">
