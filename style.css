@@ -2791,3 +2791,46 @@ nav.hm-dots a:hover {
 @media (max-width: 720px) {
   .hm #work .hm-project h2 { font-size: 25px; }
 }
+
+/* ===== HOME v2: company logos ===== */
+.hm-pill-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff;
+  border: 1px solid #E6E1DA;
+  padding: 4px 12px 4px 8px;
+}
+.hm-pill-logo img { display: block; height: 20px; width: auto; }
+
+.hm-cover { position: relative; }
+.hm-cover .hm-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 999px;
+  padding: 7px 12px;
+  box-shadow: 0 4px 14px rgba(6, 13, 25, 0.16);
+}
+.hm-cover .hm-badge img {
+  display: block;
+  width: auto;
+  height: 16px;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  transform: none !important;
+}
+.hm-cover .hm-badge-mark { padding: 6px; }
+.hm-cover .hm-badge-mark img { height: 24px; }
+@media (max-width: 720px) {
+  .hm-cover .hm-badge-mark img { height: 20px; }
+  .hm-cover .hm-badge { top: 12px; left: 12px; padding: 5px 10px; }
+  .hm-cover .hm-badge img { height: 13px; }
+  .hm-cover .hm-badge-mark { padding: 5px; }
+  .hm-cover .hm-badge-mark img { height: 20px; }
+}
