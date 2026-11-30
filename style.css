@@ -2322,7 +2322,17 @@ body {
   cursor: default;
 }
 
-.hm-meta-muted { color: #8a8578; }
+.hm-meta {
+  padding: 6px 12px;
+  margin: 0 -12px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.hm-meta:hover,
+.hm-meta:focus-visible { background: var(--accent-soft); color: var(--accent); }
+.hm-meta:hover svg,
+.hm-meta:focus-visible svg { stroke: currentColor; }
+.hm-hero-meta { gap: 8px 28px; }
 
 .hm-meta svg {
   width: 18px;
@@ -2372,8 +2382,7 @@ body {
 
 .hm-meta:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 6px;
+  outline-offset: 2px;
 }
 
 /* Project rows */
@@ -2586,6 +2595,17 @@ body {
   text-transform: uppercase;
   opacity: 0.85;
 }
+
+.hm-lockup-icon {
+  display: block;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 26px;
+}
+.hm-lockup-icon svg { width: 100%; height: 100%; }
+.hm-lockup-title { max-width: 14ch; }
+.hm-lockup { transition: transform 0.45s ease; }
+.hm-project:hover .hm-lockup { transform: scale(1.03); }
 
 /* Project progress dots (wide screens) */
 .hm-dots {

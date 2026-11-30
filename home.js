@@ -79,7 +79,7 @@
   // Rotating verb in the contact line
   const verb = document.getElementById('hmVerb');
   if (verb && !reduceMotion) {
-    const words = ['design', 'build', 'untangle', 'ship'];
+    const words = ['design', 'build', 'eat', 'play'];
     let i = 0;
     setInterval(function () {
       verb.classList.add('is-out');

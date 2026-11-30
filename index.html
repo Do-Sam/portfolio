@@ -2,108 +2,248 @@
 <html lang="en">
 
 <head>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=DM+Sans:wght@400;500&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Samuel Do — UX Designer</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Samuel Do · Product Designer</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 
-<body>
+<body class="hm">
 
-    <header>
-        <nav>
-            <a href="/">Samuel Do</a>
-            <a href="#work">Work</a>
-            <a href="/about.html">About</a>
-            <a href="mailto:you@email.com">Contact</a>
-        </nav>
-    </header>
+  <header>
+    <nav>
+      <a href="index.html">Samuel Do</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="postcards.html">Postcards</a>
+      <a href="https://drive.google.com/file/d/1pNOP9UovdJgGOwE_XWf5yPG-9vY4p8Fj/view?usp=sharing" target="_blank"
+        rel="noopener">Resume</a>
+    </nav>
+  </header>
 
-    <main>
-            <section id="hero">
-                <h1>Product designer specializing in AI-assisted workflows and operational tooling for complex
-                    environments.</h1>
-                <p>Enterprise SaaS · AI workflow design · End-to-end ownership</p>
-            </section>
+  <main>
 
-            <section id="work">
-                <h2>Work</h2>
+    <!-- ===== Intro ===== -->
+    <section class="hm-hero">
+      <h1 class="hm-hero-line">I'm <strong>Samuel Do</strong>, a product designer who turns messy workflows into
+        products people actually trust.</h1>
+      <div class="hm-hero-row">
+        <p class="hm-hero-sub">Currently designing AI-assisted deal tools
+          <span class="hm-at">@</span>
+          <span class="hm-pill">Ethos Group</span>
+        </p>
+        <div class="hm-hero-meta">
+          <button type="button" class="hm-meta" aria-describedby="tipPlace">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
+              <circle cx="12" cy="10" r="2.3" />
+            </svg>
+            <span>Seattle, WA</span>
+            <span class="hm-tip" id="tipPlace" role="tooltip">
+              <span class="hm-tip-label">Previously</span>
+              <span>Dallas, TX</span>
+              <span>San Diego, CA</span>
+              <span>Bay Area, CA</span>
+            </span>
+          </button>
+          <button type="button" class="hm-meta" aria-describedby="tipTime">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 7.5V12l3 2" />
+            </svg>
+            <span id="hmClock">Seattle time</span>
+            <span class="hm-tip hm-tip-right" id="tipTime" role="tooltip">
+              <span class="hm-tip-label">Currently</span>
+              <span id="hmClockDiff">Pacific Time</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
 
-                <div class="case-studies">
+    <!-- ===== Work: one full row per project ===== -->
+    <section id="work" class="hm-work" aria-label="Selected work">
 
-                    <a href="ethos-ai-document.html" class="card">
-                        <div class="card-meta">
-                            <span class="company">Ethos Group</span>
-                            <span class="badge">Password protected</span>
-                        </div>
-                        <h3>Digital Contracting for Dealerships</h3>
-                        <p class="card-subtitle">Designing an AI-assisted document workflow for faster, safer contract
-                            processing</p>
-                        <div class="card-tags">
-                            <span>AI / ML</span>
-                            <span>Enterprise SaaS</span>
-                            <span>Workflow Design</span>
-                        </div>
-                    </a>
+      <article class="hm-project" id="p-contracting">
+        <div class="hm-project-text">
+          <p class="hm-co">Ethos Group <span class="hm-lock">Password protected</span></p>
+          <h2>Digital Contracting for Dealerships</h2>
+          <p class="hm-sub">Turning a paper deal jacket into a deal that knows what's missing</p>
+          <p class="hm-desc">I led design on a brand-new AI-assisted contracting product, from first concept to full
+            market release in March 2026. It's now live at <strong>89 dealerships</strong>, with 78% of deals at live
+            stores running through it.</p>
+          <dl class="hm-facts">
+            <div><dt>Years</dt><dd>2023 — Present</dd></div>
+            <div><dt>Role</dt><dd>Lead Product Designer</dd></div>
+            <div><dt>Scope</dt><dd>Strategy, UX/UI, Research</dd></div>
+          </dl>
+          <ul class="hm-tags"><li>New product, start to launch</li><li>AI features</li><li>Dealership software</li></ul>
+          <a href="ethos-ai-document.html" class="hm-btn">View case study <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <a href="ethos-ai-document.html" class="hm-cover c-plum" tabindex="-1" aria-hidden="true">
+          <div class="hm-lockup">
+            <span class="hm-lockup-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6h22l10 10v42H16z"/><path d="M38 6v10h10"/><path d="M23 30h18M23 38h10"/><path d="M33 49l4 4 8-9"/></svg></span>
+            <span class="hm-lockup-title">The deal that knows what&rsquo;s missing</span>
+            <span class="hm-lockup-sub">Ethos Group</span>
+          </div>
+        </a>
+      </article>
 
-                    <a href="ethos-deal-ops.html" class="card">
-                        <div class="card-meta">
-                            <span class="company">Ethos Group</span>
-                            <span class="badge">Password protected</span>
-                        </div>
-                        <h3>Deal Jacket Setup & Document Rules</h3>
-                        <p class="card-subtitle">Designing a workflow system for complex, inconsistent dealership
-                            operations</p>
-                        <div class="card-tags">
-                            <span>Systems Design</span>
-                            <span>Enterprise SaaS</span>
-                            <span>Multi-role Workflow</span>
-                        </div>
-                    </a>
+      <article class="hm-project" id="p-setup">
+        <div class="hm-project-text">
+          <p class="hm-co">Ethos Group <span class="hm-lock">Password protected</span></p>
+          <h2>Deal Jacket Setup &amp; Document Rules</h2>
+          <p class="hm-sub">A setup system that bends to every dealership</p>
+          <p class="hm-desc">No two dealerships run a deal the same way. I designed the setup system that captures
+            each store's rules, then led the proposal for <strong>shared forms across stores</strong>, now partly
+            shipped.</p>
+          <dl class="hm-facts">
+            <div><dt>Years</dt><dd>2023 — Present</dd></div>
+            <div><dt>Role</dt><dd>Product Designer</dd></div>
+            <div><dt>Scope</dt><dd>Setup flows, UX, Research</dd></div>
+          </dl>
+          <ul class="hm-tags"><li>Admin setup</li><li>Shared forms</li><li>Dealership software</li></ul>
+          <a href="ethos-deal-ops.html" class="hm-btn">View case study <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <a href="ethos-deal-ops.html" class="hm-cover c-navy" tabindex="-1" aria-hidden="true">
+          <div class="hm-lockup">
+            <span class="hm-lockup-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="14" height="18" rx="2"/><rect x="6" y="36" width="14" height="18" rx="2"/><path d="M20 19c8 0 10 13 18 13M20 45c8 0 10-13 18-13"/><rect x="38" y="20" width="20" height="24" rx="2"/><path d="M43 28h10M43 34h7"/></svg></span>
+            <span class="hm-lockup-title">One form, every store</span>
+            <span class="hm-lockup-sub">Ethos Group</span>
+          </div>
+        </a>
+      </article>
 
-                    <a href="viasat.html" class="card">
-                        <div class="card-meta">
-                            <span class="company">Viasat</span>
-                        </div>
-                        <h3>Homepage Strategy & Redesign</h3>
-                        <p class="card-subtitle">Market research-driven redesign for a leading satellite internet
-                            provider</p>
-                        <p>Led the research that flipped a plan-first homepage to audience-first: confirm coverage, earn trust, then show plans.</p>
-                        <div class="card-tags">
-                            <span>Market Research</span>
-                            <span>Web Design</span>
-                            <span>Strategy</span>
-                        </div>
-                    </a>
+      <article class="hm-project" id="p-viasat">
+        <div class="hm-project-text">
+          <p class="hm-co">Viasat</p>
+          <h2>Homepage Strategy &amp; Redesign</h2>
+          <p class="hm-sub">The right product, reaching the wrong people</p>
+          <p class="hm-desc">In a Viasat-sponsored university project, I led the research that flipped a plan-first
+            homepage to <strong>audience-first</strong>: confirm coverage, earn trust, then show plans.</p>
+          <dl class="hm-facts">
+            <div><dt>Year</dt><dd>2021</dd></div>
+            <div><dt>Role</dt><dd>UX Researcher &amp; Strategist</dd></div>
+            <div><dt>Scope</dt><dd>Market research, Strategy</dd></div>
+          </dl>
+          <ul class="hm-tags"><li>Market research</li><li>Website redesign</li><li>Strategy</li></ul>
+          <a href="viasat.html" class="hm-btn">View case study <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <a href="viasat.html" class="hm-cover c-sky" tabindex="-1" aria-hidden="true">
+          <div class="hm-lockup">
+            <span class="hm-lockup-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22a28 28 0 0 0 28 28L14 22z"/><path d="M28 36l10-10"/><circle cx="40" cy="24" r="3"/><path d="M46 12a10 10 0 0 1 6 6M48 4a18 18 0 0 1 12 12"/><path d="M24 46l-6 12h20"/></svg></span>
+            <span class="hm-lockup-title">Coverage first, plans second</span>
+            <span class="hm-lockup-sub">Viasat</span>
+          </div>
+        </a>
+      </article>
 
-                    <a href="sony.html" class="card">
-                        <div class="card-meta">
-                            <span class="company">Sony</span>
-                            <span class="badge">Written NDA</span>
-                        </div>
-                        <h3>Health & Wellness Research — Sony + UCSD Design Lab</h3>
-                        <p class="card-subtitle">UX research and product strategy for a TV-centered health experience
-                        </p>
-                        <p>Cross-team research collaboration exploring health and wellness through a television-centered
-                            product, spanning user interviews, competitor analysis, and usability testing.</p>
-                        <div class="card-tags">
-                            <span>UX Research</span>
-                            <span>Product Strategy</span>
-                            <span>Usability Testing</span>
-                        </div>
-                    </a>
+      <article class="hm-project" id="p-sony">
+        <div class="hm-project-text">
+          <p class="hm-co">Sony + UCSD Design Lab</p>
+          <h2>Health &amp; Wellness Research</h2>
+          <p class="hm-sub">When staying home became a necessity, the TV became an opportunity</p>
+          <p class="hm-desc">Research into making the living-room TV a health and wellness tool, from interviews with
+            healthcare workers to <strong>in-person usability tests</strong> of a TV remote feature.</p>
+          <dl class="hm-facts">
+            <div><dt>Year</dt><dd>2021</dd></div>
+            <div><dt>Role</dt><dd>Product Manager &amp; UX Researcher</dd></div>
+            <div><dt>Scope</dt><dd>Research, Product strategy</dd></div>
+          </dl>
+          <ul class="hm-tags"><li>User research</li><li>Usability testing</li><li>Product strategy</li></ul>
+          <a href="sony.html" class="hm-btn">View case study <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <a href="sony.html" class="hm-cover c-sand" tabindex="-1" aria-hidden="true">
+          <div class="hm-lockup">
+            <span class="hm-lockup-mark">
+              <svg viewBox="0 0 52 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"
+                stroke-linecap="round">
+                <path d="M2 18 H16 L20 8 L26 26 L30 14 L33 18 H50" />
+              </svg>
+            </span>
+            <span class="hm-lockup-title">Health, from the couch</span>
+            <span class="hm-lockup-sub">Sony + UCSD Design Lab</span>
+          </div>
+        </a>
+      </article>
 
-                </div>
-            </section>
-        </main>
+      <!-- Progress dots for the project scroll (desktop) -->
+      <nav class="hm-dots" aria-label="Projects">
+        <a href="#p-contracting" aria-label="Digital Contracting for Dealerships"></a>
+        <a href="#p-setup" aria-label="Deal Jacket Setup"></a>
+        <a href="#p-viasat" aria-label="Viasat"></a>
+        <a href="#p-sony" aria-label="Sony"></a>
+      </nav>
+    </section>
 
-    <footer>
-        <p>© 2026 Samuel Do</p>
-    </footer>
+    <!-- ===== Story + Experience ===== -->
+    <section id="about" class="hm-about">
 
+      <div class="hm-row">
+        <h2 class="hm-row-label">Story</h2>
+        <div class="hm-story">
+          <p>I'm Sam: a product designer in Seattle and a foodie at heart. I bring the same intensity to untangling a
+            workflow that I bring to a great meal. Off the clock, I'm probably at a board game night, on a hiking trail,
+            or on a volleyball court.</p>
+          <p>I grew up in Antioch, California, helping set up venues for my mom's wedding store. I've traded
+            centerpieces and backdrops for components and workflows, but the goal hasn't changed: make every piece come
+            together so the big day goes off without a hitch.</p>
+        </div>
+        <img src="images/about/sam.jpg" class="hm-photo"
+          alt="Sam smiling with a hot dog in front of Radio City Music Hall at night" loading="lazy">
+      </div>
+
+      <div class="hm-row">
+        <h2 class="hm-row-label">Experience</h2>
+        <ul class="hm-grid">
+          <li><b>Ethos Group</b><span>Product Designer</span><span class="hm-note">Lead on my products since 2026</span><em>2023 — Present</em></li>
+          <li><b>UCSD Design Lab</b><span>Junior Consultant</span><em>2023</em></li>
+          <li><b>Ethos Group</b><span>UX Design Intern</span><em>Summer 2022</em></li>
+          <li><b>Sony</b><span>UX Research Intern</span><em>2021</em></li>
+          <li><b>Viasat + Design Lab</b><span>UX Trainee</span><em>2021</em></li>
+        </ul>
+      </div>
+
+      <div class="hm-row">
+        <h2 class="hm-row-label">Education</h2>
+        <ul class="hm-grid">
+          <li><b>UC San Diego</b><span>B.S. Cognitive Science, Human-Computer Interaction</span><span>B.S. Political Science, Data Analytics</span><em>Class of 2023</em></li>
+        </ul>
+      </div>
+
+      <div class="hm-row">
+        <h2 class="hm-row-label">Recognition</h2>
+        <ul class="hm-grid">
+          <li><b>Adobe Creative Jam</b><span>Finalist, top 10 of 212 teams</span><em>2021</em></li>
+          <li><b>Figma Community Advocate</b><span>Founded Friends of Figma at UC San Diego</span><em>2021 — 2023</em></li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="hm-contact" id="contact">
+      <p class="hm-contact-line">Let's <span class="hm-verb" id="hmVerb">design</span> something.</p>
+      <p class="hm-contact-sub">Reach out about work, my experience, or just about anything.</p>
+      <div class="hm-contact-links">
+        <a href="mailto:samueldo2616@gmail.com" class="hm-btn hm-btn-solid">E-mail</a>
+        <a href="https://www.linkedin.com/in/sam-do/" target="_blank" rel="noopener" class="hm-btn">LinkedIn</a>
+        <a href="https://drive.google.com/file/d/1pNOP9UovdJgGOwE_XWf5yPG-9vY4p8Fj/view?usp=sharing" target="_blank"
+          rel="noopener" class="hm-btn">Resume</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Samuel Do</p>
+  </footer>
+
+  <script src="home.js"></script>
 </body>
 
 </html>
