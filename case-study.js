@@ -53,18 +53,32 @@
   const sections = Array.from(links).map(function (a) {
     return document.querySelector(a.getAttribute('href'));
   });
+  const indicator = document.createElement('span');
+  indicator.className = 'cs-index-indicator';
+  indicator.setAttribute('aria-hidden', 'true');
+  index.appendChild(indicator);
   function update() {
     let current = 0;
     sections.forEach(function (sec, i) {
       if (sec && sec.offsetParent !== null && sec.getBoundingClientRect().top < 140) current = i;
     });
     links.forEach(function (a, i) { a.classList.toggle('is-current', i === current); });
+    // Slide the accent indicator to the current link (vertical desktop nav only)
+    const link = links[current];
+    if (link && link.offsetParent !== null) {
+      indicator.style.transform = 'translateY(' + link.offsetTop + 'px)';
+      indicator.style.height = link.offsetHeight + 'px';
+    }
     // On narrow screens, keep the current link visible in the scrolling row
     if (index.scrollWidth > index.clientWidth) {
       index.scrollLeft = links[current].offsetLeft - index.offsetLeft - 24;
     }
   }
   window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  // TL;DR and the password change which links are visible, so re-measure after clicks
+  document.addEventListener('click', function () { requestAnimationFrame(update); });
+  document.addEventListener('submit', function () { requestAnimationFrame(update); });
   update();
 })();
 
@@ -150,4 +164,50 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !overlay.hidden) close();
   });
+})();
+
+// Scroll reveal + stat count-up (skipped when the visitor prefers reduced motion)
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+  // Fade sections up as they scroll into view
+  const targets = document.querySelectorAll('.cs-content > .cs-block, .cs-locked > .cs-block, .cs-insights, .cs-gate');
+  if (targets.length) {
+    document.documentElement.classList.add('cs-motion');
+    targets.forEach(function (el) { el.classList.add('cs-reveal'); });
+    const revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    targets.forEach(function (el) { revealer.observe(el); });
+  }
+
+  // Count impact numbers up from 0 the first time they appear (e.g. "89", "78%", "11K+")
+  const stats = document.querySelectorAll('.cs-stat-num');
+  const counter = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      counter.unobserve(entry.target);
+      const el = entry.target;
+      const match = el.textContent.trim().match(/^(\d+)(.*)$/);
+      if (!match) return;
+      const end = parseInt(match[1], 10);
+      const suffix = match[2];
+      const duration = 1200;
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(end * eased) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+  stats.forEach(function (el) { counter.observe(el); });
 })();

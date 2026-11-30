@@ -1,3 +1,10 @@
+/* Design tokens */
+:root {
+  --accent: #6E3A5E;        /* plum: site-wide accent */
+  --accent-soft: #F1E8EE;   /* pale plum wash for hovers */
+  --ink: #060d19;
+}
+
 /* Reset & base */
 *,
 *::before,
@@ -1782,4 +1789,124 @@ html {
   font-family: 'Playfair Display', serif;
   font-size: 15px;
   color: #b5ad9f;
+}
+
+
+/* ============================================
+   ACCENT: plum, applied site-wide
+   ============================================ */
+.cs-label,
+.cs-callout-label,
+.cs-compare-step,
+.cs-user-type {
+  color: var(--accent) !important;
+}
+
+.cs-callout {
+  border-left-color: var(--accent);
+}
+
+.cs-stat-num,
+.cs-insight-icon,
+.cs-feature-num,
+.cs-block ol.cs-steps li::before {
+  color: var(--accent);
+}
+
+.cs-compare-card.is-after {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.cs-feature-tab.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.cs-index a.is-current {
+  color: var(--accent);
+}
+
+.cs-toggle-btn.is-active {
+  color: var(--accent);
+}
+
+.cs-block a:not(.next-link) {
+  color: var(--accent);
+}
+
+/* Next case study: accent underline sweeps in, arrow nudges */
+.next-label {
+  color: var(--accent);
+}
+
+.next-title {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1.5px;
+  padding-bottom: 2px;
+  align-self: flex-start;
+  transition: background-size 0.3s ease, color 0.2s ease;
+}
+
+.next-link:hover .next-title,
+.next-link:focus-visible .next-title {
+  opacity: 1;
+  color: var(--accent);
+  background-size: 100% 1.5px;
+}
+
+/* ============================================
+   SIDE NAV: sliding indicator (desktop)
+   ============================================ */
+.cs-index {
+  position: relative;
+}
+
+.cs-index a.is-current {
+  border-left-color: transparent;
+}
+
+.cs-index-indicator {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  background: var(--accent);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+@media (max-width: 1000px) {
+  .cs-index-indicator {
+    display: none;
+  }
+}
+
+/* ============================================
+   SCROLL REVEAL: sections fade up into view
+   (only when JS runs and motion is allowed)
+   ============================================ */
+.cs-motion .cs-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cs-motion .cs-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-motion .cs-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cs-index-indicator,
+  .next-title {
+    transition: none;
+  }
 }
