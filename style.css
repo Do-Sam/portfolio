@@ -2071,3 +2071,68 @@ body {
     width: 100%;
   }
 }
+
+/* ============================================
+   SCREENSHOTS: framed, tap to enlarge
+   ============================================ */
+.cs-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 20px;
+  border-radius: 10px;
+  border: 1px solid #e3ddd3;
+  background: #fff;
+  cursor: zoom-in;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cs-shot:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(6, 13, 25, 0.08);
+}
+
+.cs-shot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.cs-block .cs-shot-caption {
+  font-size: 13px;
+  color: #8a8578;
+  margin: 10px 0 0;
+}
+
+.cs-concepts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cs-concepts .cs-shot {
+  margin-top: 20px;
+}
+
+.cs-lightbox .cs-lightbox-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.cs-feature-panel .cs-shot + .cs-shot-caption + .cs-shot {
+  margin-top: 24px;
+}
+
+@media (max-width: 720px) {
+  .cs-concepts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-shot {
+    transition: none;
+  }
+}

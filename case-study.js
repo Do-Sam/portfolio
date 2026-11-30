@@ -103,7 +103,8 @@
   const blocks = Array.from(document.querySelectorAll('.cs-compare')).filter(function (el) {
     return el.querySelector('img');
   });
-  if (!blocks.length) return;
+  const shots = document.querySelectorAll('img.cs-shot');
+  if (!blocks.length && !shots.length) return;
 
   // Build the overlay once
   const overlay = document.createElement('div');
@@ -125,7 +126,12 @@
   function open(block) {
     lastFocus = document.activeElement;
     body.innerHTML = '';
-    body.appendChild(block.cloneNode(true));
+    const copy = block.cloneNode(true);
+    if (copy.tagName === 'IMG') {
+      copy.className = 'cs-lightbox-shot';
+      copy.removeAttribute('loading');
+    }
+    body.appendChild(copy);
     overlay.hidden = false;
     document.documentElement.classList.add('cs-no-scroll');
     requestAnimationFrame(function () { overlay.classList.add('is-open'); });
@@ -154,6 +160,16 @@
     block.addEventListener('click', function () { open(block); });
     block.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(block); }
+    });
+  });
+
+  // Any framed screenshot opens full-size in the same overlay
+  shots.forEach(function (img) {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', function () { open(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
     });
   });
 
