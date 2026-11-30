@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Cover preview · Samuel Do</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Preview only: project cover cards for the home page */
+    .pv-intro { padding: 48px 0 24px; border-top: 1px solid #e8e8e8; }
+    .pv-intro h1 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 28px; margin-bottom: 8px; }
+    .pv-intro p { color: #666; font-size: 15px; }
+    .pv-toggle { display: inline-flex; gap: 4px; background: #EDE9E3; border-radius: 999px; padding: 4px; margin: 20px 0 32px; }
+    .pv-toggle button { font: 500 13px 'DM Sans', sans-serif; border: 0; background: transparent; color: #666; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+    .pv-toggle button.is-active { background: #F8F5F1; color: var(--accent); }
+
+    .covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; padding-bottom: 80px; }
+    .cover { display: block; text-decoration: none; color: inherit; }
+    .cover-art {
+      position: relative; aspect-ratio: 5 / 4; border-radius: 6px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--c-bg); transition: transform .3s ease;
+    }
+    .cover:hover .cover-art { transform: translateY(-3px); }
+    .cover-art img {
+      width: 78%; height: auto; border-radius: 6px; background: #fff;
+      box-shadow: 0 18px 40px rgba(6, 13, 25, .28), 0 2px 6px rgba(6, 13, 25, .12);
+      transition: transform .4s ease;
+    }
+    .cover:hover .cover-art img { transform: scale(1.03); }
+    .cover-art .tilt { transform: perspective(1200px) rotateY(-14deg) rotateX(6deg) rotateZ(-2deg); }
+    .cover:hover .cover-art .tilt { transform: perspective(1200px) rotateY(-10deg) rotateX(4deg) rotateZ(-1deg) scale(1.03); }
+    .cover-art .badge {
+      position: absolute; top: 14px; left: 14px; font: 500 11px 'DM Sans', sans-serif; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--c-fg); background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .lockup { text-align: center; color: var(--c-fg); padding: 0 24px; }
+    .lockup .mark {
+      width: 64px; height: 44px; margin: 0 auto 18px; border: 3px solid var(--c-fg); border-radius: 6px; position: relative; color: var(--c-fg);
+    }
+    .lockup .mark::after { content: ''; position: absolute; left: 50%; bottom: -12px; width: 22px; height: 3px; margin-left: -11px; background: var(--c-fg); }
+    .lockup .mark svg { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+    .lockup h3 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.1; margin-bottom: 10px; }
+    .lockup p { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+
+    .cover-meta { padding-top: 14px; }
+    .cover-meta .co { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #8a8578; }
+    .cover-meta h2 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 20px; margin: 4px 0 4px; }
+    .cover-meta p { font-size: 14px; color: #666; }
+
+    /* Version A: a bold color per project */
+    .v-color .c1 { --c-bg: #6E3A5E; --c-fg: #F8F5F1; }
+    .v-color .c2 { --c-bg: #1E2A44; --c-fg: #F8F5F1; }
+    .v-color .c3 { --c-bg: #7C9CF0; --c-fg: #0b1430; }
+    .v-color .c4 { --c-bg: #D9C9B4; --c-fg: #3b2a1f; }
+    /* Version B: one warm neutral, plum details */
+    .v-calm .cover-art { --c-bg: #EDE9E3; --c-fg: #6E3A5E; }
+    .v-calm .cover-art .badge { background: #F8F5F1; border-color: #e3ddd3; }
+    .v-calm .cover-art img { box-shadow: 0 14px 32px rgba(6, 13, 25, .14), 0 2px 6px rgba(6, 13, 25, .08); }
+
+    @media (max-width: 720px) {
+      .covers { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cover-art, .cover-art img { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Samuel Do</a>
+      <a href="index.html#work">Work</a>
+      <a href="postcards.html">Postcards</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pv-intro">
+      <h1>Home page cover preview</h1>
+      <p>Not linked from the site. Compare two directions, then pick one.</p>
+      <div class="pv-toggle" role="group" aria-label="Direction">
+        <button type="button" class="is-active" data-v="v-color">A · Color per project</button>
+        <button type="button" data-v="v-calm">B · Warm neutral</button>
+      </div>
+    </section>
+
+    <section class="covers v-color" id="covers">
+      <a class="cover c1" href="ethos-ai-document.html">
+        <div class="cover-art">
+          <span class="badge">Password protected</span>
+          <img src="images/ethos/after-packet-view.png" alt="Deal jacket packet view" class="tilt">
+        </div>
+        <div class="cover-meta">
+          <span class="co">Ethos Group</span>
+          <h2>Digital Contracting for Dealerships</h2>
+          <p>From first concept to full release, now live at 89 dealerships</p>
+        </div>
+      </a>
+
+      <a class="cover c2" href="ethos-deal-ops.html">
+        <div class="cover-art">
+          <span class="badge">Password protected</span>
+          <img src="images/ethos/forms-library.png" alt="Forms Library">
+        </div>
+        <div class="cover-meta">
+          <span class="co">Ethos Group</span>
+          <h2>Deal Jacket Setup &amp; Document Rules</h2>
+          <p>A setup system that bends to every dealership</p>
+        </div>
+      </a>
+
+      <a class="cover c3" href="viasat.html">
+        <div class="cover-art">
+          <img src="viasat-after-survey.png" alt="Redesigned Viasat homepage survey" class="tilt">
+        </div>
+        <div class="cover-meta">
+          <span class="co">Viasat</span>
+          <h2>Homepage Strategy &amp; Redesign</h2>
+          <p>Flipping a plan-first homepage to audience-first</p>
+        </div>
+      </a>
+
+      <a class="cover c4" href="sony.html">
+        <div class="cover-art">
+          <div class="lockup">
+            <div class="mark" aria-hidden="true">
+              <svg viewBox="0 0 52 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"
+                stroke-linecap="round">
+                <path d="M2 18 H16 L20 8 L26 26 L30 14 L33 18 H50" />
+              </svg>
+            </div>
+            <h3>Health, from the couch</h3>
+            <p>Sony + UCSD Design Lab</p>
+          </div>
+        </div>
+        <div class="cover-meta">
+          <span class="co">Sony + UCSD Design Lab</span>
+          <h2>Health &amp; Wellness Research</h2>
+          <p>Research for a TV-centered health experience</p>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Samuel Do</p>
+  </footer>
+
+  <script>
+    (function () {
+      const covers = document.getElementById('covers');
+      const buttons = document.querySelectorAll('.pv-toggle button');
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          covers.className = 'covers ' + b.dataset.v;
+          buttons.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
