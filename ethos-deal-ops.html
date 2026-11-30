@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deal Jacket Setup &amp; Document Rules — Ethos Group · Samuel Do</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html">Samuel Do</a>
+      <a href="index.html#work">Work</a>
+      <a href="postcards.html">Postcards</a>
+      <a href="about.html">About</a>
+      <a href="mailto:you@email.com">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case-study">
+
+    <!-- Title -->
+    <section class="cs-header">
+      <p class="cs-company">Ethos Group</p>
+      <h1>Deal Jacket Setup &amp; Document Rules</h1>
+      <p class="cs-subtitle">Designing a workflow system for complex, inconsistent dealership operations</p>
+    </section>
+
+    <!-- Two-column statement -->
+    <section class="cs-statement">
+      <div class="cs-statement-left">
+        <h2>The hardest part of automation was teaching the system how each dealership works.</h2>
+      </div>
+      <div class="cs-statement-right">
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Timeframe</span>
+          <span class="cs-detail-value">2023 — Present</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Context</span>
+          <span class="cs-detail-value">Turning each dealership's own forms and rules into a setup the product can act
+            on.</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Role</span>
+          <span class="cs-detail-value">Product Designer</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Thanks to</span>
+          <span class="cs-detail-value">Levi Clark, Cindi McClellan, Jocelyn Martinez, Jon Larman, and the Ethos
+            engineering team</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-body" id="csBody">
+
+      <!-- Side nav: Full / TL;DR + section index (sticky) -->
+      <aside class="cs-controls">
+        <div class="cs-toggle" role="group" aria-label="Reading length">
+          <button type="button" class="cs-toggle-btn is-active" data-mode="full" aria-pressed="true">Full</button>
+          <button type="button" class="cs-toggle-btn" data-mode="tldr" aria-pressed="false">TL;DR</button>
+        </div>
+        <div class="cs-index" role="navigation" aria-label="Sections">
+          <a href="#overview">Overview</a>
+          <a href="#impact">Impact</a>
+          <a href="#role" data-gated data-full-only>My Role</a>
+          <a href="#problem" data-gated>Problem</a>
+          <a href="#approach" data-gated data-full-only>Approach</a>
+          <a href="#evolution" data-gated>Evolution</a>
+          <a href="#outcome" data-gated>Outcome</a>
+        </div>
+      </aside>
+
+      <div class="cs-content">
+
+        <!-- ===== PUBLIC TEASER ===== -->
+
+        <div class="cs-block" id="overview">
+          <p class="cs-label">Overview</p>
+          <h2 class="cs-headline">No two dealerships run a deal the same way.</h2>
+          <p>Each store uses its own forms, with its own rules for when each one is needed, so the digital deal jacket (the folder of paperwork behind every car sale) could never follow one fixed workflow. I designed the <strong>setup system</strong> that captures those rules so the product can act on them, then evolved it once its limits at scale became clear.</p>
+        </div>
+
+        <div class="cs-block" id="impact">
+          <p class="cs-label">Impact</p>
+          <h2 class="cs-headline">The setup model behind every live dealership.</h2>
+          <!-- TODO Samuel: get Ethos approval before publishing these figures -->
+          <div class="cs-stats cs-stats-3">
+            <div class="cs-stat">
+              <span class="cs-stat-num">37K</span>
+              <span class="cs-stat-label">forms configured in the Forms Library</span>
+            </div>
+            <div class="cs-stat">
+              <span class="cs-stat-num">138</span>
+              <span class="cs-stat-label">dealerships with 15+ forms set up</span>
+            </div>
+            <div class="cs-stat">
+              <span class="cs-stat-num">89</span>
+              <span class="cs-stat-label">dealerships live on the product</span>
+            </div>
+          </div>
+          <p class="cs-footnote">Forms figures as of July 2025. Live dealerships as of September 2026.</p>
+        </div>
+
+        <!-- Password gate -->
+        <div class="cs-gate" id="csGate">
+          <div class="cs-gate-inner">
+            <div class="cs-gate-lock" aria-hidden="true">&#128274;</div>
+            <h2>This case study contains protected work.</h2>
+            <p>The full study is available with a password. Reach out and I'll be glad to share it.</p>
+            <form class="cs-gate-form" id="csGateForm">
+              <input type="password" id="csGateInput" placeholder="Enter password" aria-label="Password"
+                autocomplete="off" />
+              <button type="submit">View case study</button>
+            </form>
+            <p class="cs-gate-error" id="csGateError">That's not the password. Try again, or reach out.</p>
+          </div>
+        </div>
+
+        <!-- ===== GATED CONTENT ===== -->
+        <div class="cs-locked" id="csLocked" hidden>
+
+          <div class="cs-block cs-full-only" id="role">
+            <p class="cs-label">My role</p>
+            <h2 class="cs-headline">I led the UX exploration for making setup scale.</h2>
+            <p>I turned dealership-specific rules into setup workflows people could understand, then mapped how every piece of setup depends on the others. From that, I authored the
+              <strong>shared-form architecture proposal</strong>: stores share one centrally managed version of each form instead of keeping their own copies.</p>
+            <p>The broader system was a team effort, with product shaping the roadmap and engineering building it.</p>
+          </div>
+
+          <div class="cs-block" id="problem">
+            <p class="cs-label">The problem</p>
+            <h2 class="cs-headline">Flexibility created a configuration problem.</h2>
+            <p>A form might be needed on <strong>every deal</strong>, only <strong>under certain conditions</strong>, or only at a <strong>certain step of the deal</strong>. Setup had to capture all of
+              that without making users experts in the product's logic.</p>
+            <p>It showed: by mid-2025, only <strong>11% of forms</strong> were set up to flag when they were missing.</p>
+            <div class="cs-callout">
+              <span class="cs-callout-label">But wait…</span>
+              <p>Each store was set up on its own. Dealer groups with several stores would copy one store's setup to the
+                next, but the copies didn't stay in sync, so every fix had to be redone store by store. Miss one setting,
+                and documents ended up in an "Unsorted" pile.</p>
+            </div>
+            <div class="cs-full-only">
+              <p class="cs-list-intro">A new store could require:</p>
+              <ul>
+                <li>Building or copying its Forms Library</li>
+                <li>Teaching the AI to recognize every form</li>
+                <li>Sorting forms into packets (groups of documents) and deciding when each is included: always, never, on request, or under conditions</li>
+                <li>Marking which documents are required, and at which step</li>
+                <li>Setting up printable versions and signature fields</li>
+                <li>Reviewing real deals for store-specific exceptions, then fixing what didn't copy cleanly</li>
+              </ul>
+            </div>
+            <div class="cs-visual-slot">Visual coming: messy operational knowledge (state, lender, store, stage rules)
+              becoming a structured Forms Library model</div>
+          </div>
+
+          <!-- Insight cards -->
+          <div class="cs-insights">
+            <div class="cs-insight-card">
+              <div class="cs-insight-icon">01</div>
+              <h3>Start with what the dealership knows</h3>
+              <p>Capture the dealership's own vocabulary first. Everything else builds on top of it.</p>
+            </div>
+            <div class="cs-insight-card">
+              <div class="cs-insight-icon">02</div>
+              <h3>Absorb complexity, don't expose it</h3>
+              <p>The mental model stays simple: "I add forms and configure them."</p>
+            </div>
+            <div class="cs-insight-card">
+              <div class="cs-insight-icon">03</div>
+              <h3>Flexibility without reuse doesn't scale</h3>
+              <p>Store-by-store setup meant the same fixes over and over, and stores that slowly fell out of sync.</p>
+            </div>
+          </div>
+
+          <div class="cs-block cs-full-only" id="approach">
+            <p class="cs-label">Design approach</p>
+            <h2 class="cs-headline">Everything starts from one object: the form.</h2>
+            <p>Once the system knows a dealership's forms, each one can be grouped, marked as required, and tied to a step in the deal.</p>
+            <div class="cs-visual-slot">Visual coming: one form branching into Packet (Always · Ask · Never ·
+              Conditional), Requirement, and Stage (Display · Alert · Ignore · Blocked)</div>
+            <div class="cs-callout">
+              <span class="cs-callout-label">Context over fixed workflows</span>
+              <p>Rules define <strong>when</strong> a form belongs in a deal, instead of treating every document as always
+                required. The deal's current step decides when a missing document should raise a flag.</p>
+            </div>
+          </div>
+
+          <!-- Evolution: before -> proposed -->
+          <div class="cs-block" id="evolution">
+            <p class="cs-label">Evolution</p>
+            <h2 class="cs-headline">From copying forms per store to one shared form.</h2>
+            <p>When documents landed in Unsorted, the obvious fix was a better cleanup tool.</p>
+            <div class="cs-callout">
+              <span class="cs-callout-label">The reframe</span>
+              <p>Instead of "users need a better way to clean this up," I reframed it as <strong>"setup shouldn't depend on
+                  perfect upfront knowledge."</strong> That moved the opportunity upstream, toward setup that's reusable and forgiving of gaps.</p>
+            </div>
+            <div class="cs-compare">
+              <div class="cs-compare-card">
+                <span class="cs-compare-step">Where we started</span>
+                <h3>Copied per store</h3>
+                <div class="cs-visual-slot cs-visual-slot-sm">Visual coming</div>
+                <p>Each store gets its own copy of every form and configures it separately.</p>
+                <p class="cs-compare-note"><strong>The limit:</strong> every fix has to be repeated, and stores fall out of sync.</p>
+              </div>
+              <div class="cs-compare-arrow" aria-hidden="true">&rarr;</div>
+              <div class="cs-compare-card is-after">
+                <span class="cs-compare-step">What I proposed · Partly shipped</span>
+                <h3>One shared form</h3>
+                <div class="cs-visual-slot cs-visual-slot-sm">Visual coming</div>
+                <p>Stores share one centrally managed version of each form, and keep their own store-specific settings.</p>
+                <p class="cs-compare-note"><strong>The payoff:</strong> clear ownership, and everyone sees the impact
+                  before an update goes out.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cs-block" id="outcome">
+            <p class="cs-label">Outcome</p>
+            <h2 class="cs-headline">Flexible for every store, with a path to scale.</h2>
+            <div class="cs-callout">
+              <span class="cs-callout-label">Shipped</span>
+              <p>A flexible setup system (forms, document groups, requirements, deal steps, and signing) instead of one fixed workflow for every dealership.</p>
+            </div>
+            <div class="cs-callout">
+              <span class="cs-callout-label">Shipped from the proposal</span>
+              <p>The proposal set a shared-library direction that's being built incrementally. Stores can now
+                <strong>browse and add centrally managed forms</strong>, copy setup without creating disconnected duplicates, preview forms, and inherit shared rules automatically.</p>
+            </div>
+            <div class="cs-callout">
+              <span class="cs-callout-label">In progress</span>
+              <p>Grouping different versions of the same form together, ongoing syncing across stores, and more setup automation.</p>
+            </div>
+            <p class="cs-full-only">The success criteria I defined: less setup effort, maintenance in one place, stores that stay in sync, and growth without a matching increase in manual work. These are targets, not measured
+              results yet.</p>
+            <div class="cs-visual-slot cs-full-only">Visual coming: Then (manual store-by-store) → Now (structured
+              model) → Next (shared forms)</div>
+          </div>
+
+          <!-- Next -->
+          <div class="cs-block cs-nav-next">
+            <a href="viasat.html" class="next-link">
+              <span class="next-label">Next case study</span>
+              <span class="next-title">Homepage Strategy &amp; Redesign — Viasat &rarr;</span>
+            </a>
+          </div>
+
+        </div>
+      </div><!-- /.cs-content -->
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Samuel Do</p>
+  </footer>
+
+  <script src="case-study.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Contracting for Dealerships — Ethos Group · Samuel Do</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html">Samuel Do</a>
+      <a href="index.html#work">Work</a>
+      <a href="postcards.html">Postcards</a>
+      <a href="about.html">About</a>
+      <a href="mailto:you@email.com">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case-study">
+
+    <!-- Title -->
+    <section class="cs-header">
+      <p class="cs-company">Ethos Group</p>
+      <h1>Digital Contracting for Dealerships</h1>
+      <p class="cs-subtitle">An AI-assisted document system that identifies, organizes, and validates everything a deal
+        requires</p>
+    </section>
+
+    <!-- Two-column statement -->
+    <section class="cs-statement">
+      <div class="cs-statement-left">
+        <h2>The challenge wasn't digitizing paperwork. It was building a deal that knows what's missing.</h2>
+      </div>
+      <div class="cs-statement-right">
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Timeframe</span>
+          <span class="cs-detail-value">2023 — Present</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Context</span>
+          <span class="cs-detail-value">A fragmented, paper-heavy dealership contracting process turned into a connected
+            digital workflow. The product brings document collection, AI-assisted identification, organization,
+            validation, signing, and delivery into one shared deal workspace.</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Role</span>
+          <span class="cs-detail-value">Lead Product Designer</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Thanks to</span>
+          <span class="cs-detail-value">Levi Clark, Blue Tang design team,
+            Leviathan engineers,
+            and Jon Larman</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="cs-timeline">
+      <div class="cs-timeline-track">
+        <div class="cs-timeline-step">
+          <div class="cs-timeline-dot"></div>
+          <span>01 — Workflow Discovery</span>
+        </div>
+        <div class="cs-timeline-line"></div>
+        <div class="cs-timeline-step">
+          <div class="cs-timeline-dot"></div>
+          <span>02 — System Modeling</span>
+        </div>
+        <div class="cs-timeline-line"></div>
+        <div class="cs-timeline-step">
+          <div class="cs-timeline-dot"></div>
+          <span>03 — Concept & Validation</span>
+        </div>
+        <div class="cs-timeline-line"></div>
+        <div class="cs-timeline-step">
+          <div class="cs-timeline-dot"></div>
+          <span>04 — AI-Assisted Workflows</span>
+        </div>
+        <div class="cs-timeline-line"></div>
+        <div class="cs-timeline-step">
+          <div class="cs-timeline-dot"></div>
+          <span>05 — Launch & Evolution</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PUBLIC TEASER ENDS, GATE BEGINS ===== -->
+    <section class="cs-body">
+
+      <!-- Public overview -->
+      <div class="cs-block">
+        <h2>Overview</h2>
+        <p>Automotive dealerships still rely heavily on paperwork to complete a vehicle transaction. Behind a single
+          deal is a complicated operational workflow spanning document collection, compliance requirements, signatures,
+          lender requirements, and handoffs between F&I, accounting, and sales.</p>
+        <p>At Ethos Group, I led product design for an initiative to turn that fragmented process into a connected
+          digital workflow. The objective wasn't simply to digitize documents. It was to help dealerships know whether a
+          deal was actually ready to move forward.</p>
+      </div>
+
+      <!-- Password gate -->
+      <div class="cs-gate" id="csGate">
+        <div class="cs-gate-inner">
+          <div class="cs-gate-lock" aria-hidden="true">&#128274;</div>
+          <h2>This case study contains protected work.</h2>
+          <p>The full study is available with a password. Reach out and I'll be glad to share it.</p>
+          <form class="cs-gate-form" id="csGateForm">
+            <input type="password" id="csGateInput" placeholder="Enter password" aria-label="Password"
+              autocomplete="off" />
+            <button type="submit">View case study</button>
+          </form>
+          <p class="cs-gate-error" id="csGateError">That's not the password. Try again, or reach out.</p>
+        </div>
+      </div>
+
+      <!-- Gated content -->
+      <div class="cs-locked" id="csLocked" hidden>
+
+        <div class="cs-block">
+          <h2>My role</h2>
+          <p>I led product design across the dealership-facing experience, partnering closely with product and
+            engineering to turn business requirements and technical capabilities into usable workflows.</p>
+          <p>My work focused on the interaction model around the intelligence, rather than the underlying AI
+            architecture: how documents entered the system, how identification results were presented, how users
+            corrected mistakes, how documents became organized and actionable, and how those decisions connected to
+            downstream signing and operational workflows.</p>
+          <ul>
+            <li>Problem framing and workflow architecture</li>
+            <li>Information architecture and interaction design</li>
+            <li>Designing AI-assisted identification and human-review experiences</li>
+            <li>Modeling document states, rules, exceptions, and recovery paths</li>
+            <li>Integrating new workflows into the existing design system</li>
+            <li>Collaborating with PM and engineering on feasibility and tradeoffs</li>
+            <li>Iterating after launch using dealership and internal feedback</li>
+          </ul>
+        </div>
+
+        <div class="cs-block">
+          <h2>The problem</h2>
+          <p>A car deal isn't one workflow. It's dozens of dependencies disguised as paperwork. Every dealership relies
+            on a collection of forms that can change based on the vehicle, customer, lender, transaction type, state,
+            and dealership practices.</p>
+          <p>Employees needed to know not only what documents existed, but which were required, whether the correct
+            version was present, where each belonged, what was still missing, what was ready to sign, and what could
+            safely move downstream. Much of that work lived across physical paperwork and disconnected systems.</p>
+          <p>That set up the central tension: we wanted automation to remove repetitive document work without making
+            users surrender control over a process where mistakes could delay or invalidate a deal.</p>
+        </div>
+
+        <!-- Insight cards -->
+        <div class="cs-insights">
+          <div class="cs-insight-card">
+            <div class="cs-insight-icon">01</div>
+            <h3>Automate the routine, expose the uncertain</h3>
+            <p>AI identification shouldn't pretend certainty when a document is ambiguous. The workflow automates
+              recognizable paperwork while giving users a clear path to review and correct uncertain results.</p>
+          </div>
+          <div class="cs-insight-card">
+            <div class="cs-insight-icon">02</div>
+            <h3>Status isn't useful without a next action</h3>
+            <p>"Missing," "Needs Review," and "Ready to Sign" describe system state, but not what an F&I user should do
+              next. Later research showed users fixated on Missing while other unresolved conditions were easy to
+              overlook.</p>
+          </div>
+          <div class="cs-insight-card">
+            <div class="cs-insight-icon">03</div>
+            <h3>Dealership flexibility creates complexity</h3>
+            <p>There isn't one universal deal jacket. Forms, packets, stages, and signatures vary by dealership, so the
+              product had to offer flexibility without forcing users to understand the underlying logic.</p>
+          </div>
+        </div>
+
+        <div class="cs-block">
+          <h2>Design approach</h2>
+          <p>I started by understanding the deal, not designing the screen. I mapped how documents move through a
+            dealership and how different roles interact with the same deal, which separated the user-facing workflow
+            from the underlying rules and dependencies the system needed to manage.</p>
+          <p>From there, the system needed to know what paperwork a dealership uses before it could automate anything.
+            We structured that knowledge around a Forms Library, then let forms participate in packets, requirements,
+            stages, templates, and AI identification.</p>
+          <p>For the intelligence itself, I treated uncertainty as part of the workflow rather than an edge case. When
+            the system could identify a document, users moved quickly. When it couldn't, the experience supported manual
+            identification and correction without turning the AI into a black box, and each correction fed future
+            identification.</p>
+        </div>
+
+        <div class="cs-block">
+          <h2>What shipping taught us</h2>
+          <p>Shipping exposed a deeper problem: successfully detecting an issue is not the same as helping someone
+            resolve it.</p>
+          <p>As the system grew, "Needs Review" became home to several kinds of exceptions at once. Research showed that
+            critical discrepancies were competing with routine identification and duplicate work, while broad status
+            labels didn't consistently communicate urgency, ownership, or next action.</p>
+          <p>That reframed the problem around what happens next, who owns it, and whether the deal can safely proceed.
+            It's the clearest example of how my thinking evolved: design, ship, observe how the system actually behaves,
+            discover the deeper problem, and update the mental model, rather than assuming the first version solved
+            everything.</p>
+        </div>
+
+        <div class="cs-block">
+          <h2>Outcome</h2>
+          <p>The product evolved beyond digitizing a paper deal jacket. It became a workspace for identifying,
+            organizing, validating, generating, signing, and delivering the documents required to move a vehicle
+            transaction forward. It has been adopted by 200+ dealerships across the United States.</p>
+          <p>Field feedback indicated users were completing deal-cleaning work more quickly and gaining clearer
+            visibility into missing paperwork, in some cases finishing before customers left the office.</p>
+          <p>Early measurement was a weakness of the project. Instrumentation wasn't mature enough to confidently
+            attribute changes in contracting time, errors, or funding outcomes directly to the design. If I approached
+            the project today, I would establish the measurement model alongside the workflow: identification correction
+            rate, time to deal completion, unresolved exceptions at handoff, missing-document rate, downstream
+            kickbacks, and adoption by dealership and user role.</p>
+        </div>
+
+        <!-- Next -->
+        <div class="cs-block cs-nav-next">
+          <a href="ethos-deal-ops.html" class="next-link">
+            <span class="next-label">Next case study</span>
+            <span class="next-title">Deal Jacket Setup & Document Rules — Ethos Group &rarr;</span>
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Samuel Do</p>
+  </footer>
+
+  <script>
+    (function () {
+      const PASSWORD = "cloudy";
+      const gate = document.getElementById('csGate');
+      const locked = document.getElementById('csLocked');
+      const form = document.getElementById('csGateForm');
+      const input = document.getElementById('csGateInput');
+      const error = document.getElementById('csGateError');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (input.value.trim().toLowerCase() === PASSWORD) {
+          gate.hidden = true;
+          locked.hidden = false;
+          error.classList.remove('is-visible');
+        } else {
+          error.classList.add('is-visible');
+          input.value = '';
+          input.focus();
+        }
+      });
+    })();
+  </script>
+
+</body>
+
+</html>

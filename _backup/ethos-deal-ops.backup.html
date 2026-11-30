@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deal Jacket Setup &amp; Document Rules — Ethos Group · Samuel Do</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html">Samuel Do</a>
+      <a href="index.html#work">Work</a>
+      <a href="postcards.html">Postcards</a>
+      <a href="about.html">About</a>
+      <a href="mailto:you@email.com">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case-study">
+
+    <!-- Title -->
+    <section class="cs-header">
+      <p class="cs-company">Ethos Group</p>
+      <h1>Deal Jacket Setup &amp; Document Rules</h1>
+      <p class="cs-subtitle">Designing a workflow system for complex, inconsistent dealership operations</p>
+    </section>
+
+    <!-- Two-column statement -->
+    <section class="cs-statement">
+      <div class="cs-statement-left">
+        <h2>The hardest part of automation was teaching the system how each dealership works.</h2>
+      </div>
+      <div class="cs-statement-right">
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Timeframe</span>
+          <span class="cs-detail-value">2023 — Present</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Context</span>
+          <span class="cs-detail-value">Every dealership has its own forms, groupings, requirements, and stages. Deal
+            Jacket needed a configuration model that could turn that operational knowledge into rules the product could
+            act on, without asking users to understand the logic underneath.</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Role</span>
+          <span class="cs-detail-value">Product Designer</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Thanks to</span>
+          <span class="cs-detail-value">Levi Clark, Cindi McClellan, Jocelyn Martinez, Mussel engineers, and Jon
+            Larman</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="cs-timeline">
+      <div class="cs-timeline-track">
+        <div class="cs-timeline-step">
+          <div class="cs-timeline-dot"></div>
+          <span>01 — Model the Setup</span>
+        </div>
+        <div class="cs-timeline-line"></div>
+        <div class="cs-timeline-step">
+          <div class="cs-timeline-dot"></div>
+          <span>02 — Structure the Rules</span>
+        </div>
+        <div class="cs-timeline-line"></div>
+        <div class="cs-timeline-step">
+          <div class="cs-timeline-dot"></div>
+          <span>03 — Expose the Gaps</span>
+        </div>
+        <div class="cs-timeline-line"></div>
+        <div class="cs-timeline-step">
+          <div class="cs-timeline-dot"></div>
+          <span>04 — Design for Reuse</span>
+        </div>
+        <div class="cs-timeline-line"></div>
+        <div class="cs-timeline-step">
+          <div class="cs-timeline-dot"></div>
+          <span>05 — Plan for Scale</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-body">
+
+      <!-- Public overview -->
+      <div class="cs-block">
+        <h2>Overview</h2>
+        <p>There's no single way a dealership runs a deal. Each store has its own forms, document groupings,
+          requirements, and stages, so a fixed workflow was never going to work.</p>
+        <p>I worked on the configuration model that turns that knowledge into something Deal Jacket can act on, and then
+          on evolving that model once its limits at scale became clear.</p>
+      </div>
+
+      <!-- Password gate -->
+      <div class="cs-gate" id="csGate">
+        <div class="cs-gate-inner">
+          <div class="cs-gate-lock" aria-hidden="true">&#128274;</div>
+          <h2>This case study contains protected work.</h2>
+          <p>The full study is available with a password. Reach out and I'll be glad to share it.</p>
+          <form class="cs-gate-form" id="csGateForm">
+            <input type="password" id="csGateInput" placeholder="Enter password" aria-label="Password"
+              autocomplete="off" />
+            <button type="submit">View case study</button>
+          </form>
+          <p class="cs-gate-error" id="csGateError">That's not the password. Try again, or reach out.</p>
+        </div>
+      </div>
+
+      <!-- Gated content -->
+      <div class="cs-locked" id="csLocked" hidden>
+
+        <div class="cs-block">
+          <h2>My role</h2>
+          <p>I turned dealership-specific operational rules into product concepts and setup workflows people could
+            understand. Later, I authored the analysis and design proposals that pushed the model toward reusable,
+            shared configuration.</p>
+          <p>My focus was the product model and the configuration experience. The underlying technical implementation
+            was a partnership with engineering.</p>
+        </div>
+
+        <div class="cs-block">
+          <h2>The problem</h2>
+          <p>Flexibility created a configuration problem. A form might be needed on every deal, only under certain
+            conditions, in a specific packet, or at a particular stage. Setup had to capture all of that business
+            knowledge without forcing users to become experts in Deal Jacket's logic.</p>
+          <p>The first model was also brittle. Missing one packet rule could leave documents Unsorted, while attaching
+            broad form libraries risked duplicate or irrelevant forms.</p>
+          <div class="cs-visual-slot">Visual: messy operational knowledge (state, lender, store, stage rules) becoming a
+            structured Forms Library model</div>
+        </div>
+
+        <!-- Insight cards -->
+        <div class="cs-insights">
+          <div class="cs-insight-card">
+            <div class="cs-insight-icon">01</div>
+            <h3>Start with what the dealership knows</h3>
+            <p>Users shouldn't think in system architecture. The Forms Library captures the dealership's own vocabulary
+              first, and everything else builds on top of it.</p>
+          </div>
+          <div class="cs-insight-card">
+            <div class="cs-insight-icon">02</div>
+            <h3>Configuration should absorb complexity, not expose it</h3>
+            <p>Forms carry inclusion rules, requirements, and stage behavior. The goal was a simple mental model: "I add
+              forms and configure them."</p>
+          </div>
+          <div class="cs-insight-card">
+            <div class="cs-insight-icon">03</div>
+            <h3>Flexibility without reuse doesn't scale</h3>
+            <p>Store-by-store setup kept dealerships flexible but created repeated maintenance and drift between stores.
+              The model itself needed to scale.</p>
+          </div>
+        </div>
+
+        <div class="cs-block">
+          <h2>Design approach</h2>
+
+          <h3 class="cs-subhead">Start from one foundational object</h3>
+          <p>Configuration centers on the form. Once the system knows a dealership's forms, each one can be placed in
+            packets and given requirements and stage behavior.</p>
+          <div class="cs-visual-slot">Visual: one form branching into Packet (Always · Ask · Never · Conditional),
+            Requirement, and Stage (Display · Alert · Ignore · Blocked)</div>
+
+          <h3 class="cs-subhead">Encode context instead of fixed workflows</h3>
+          <p>Rules define when a form belongs in a deal, rather than treating every document as always required. Stages
+            decide when missing paperwork should matter to the user.</p>
+
+          <h3 class="cs-subhead">Treat setup failures as system failures</h3>
+          <p>When documents landed in Unsorted, I reframed the problem from "users need a better way to clean this up"
+            to "setup shouldn't depend on perfect upfront knowledge." That moved the design opportunity upstream, toward
+            more reusable and forgiving configuration.</p>
+
+          <h3 class="cs-subhead">Design beyond store-by-store setup</h3>
+          <p>Copying forms between stores created duplicate maintenance and drift. I proposed a shared model where
+            stores subscribe to centrally managed forms and keep their own local configuration, with clear ownership and
+            visible update impact.</p>
+          <div class="cs-visual-slot">Visual: copied forms per store (early model) evolving into one shared form serving
+            many stores (proposed model)</div>
+        </div>
+
+        <div class="cs-block">
+          <h2>Outcome</h2>
+          <p><strong>Shipped:</strong> a configurable foundation of Forms Libraries, packets, requirements, deal stages,
+            and signing setup, instead of one standardized workflow imposed on every dealership.</p>
+          <p><strong>Proposed:</strong> shared, centrally managed forms with dealership-level configuration and explicit
+            overrides. The success criteria I defined for that evolution are less setup effort, centralized maintenance,
+            less drift between stores, and growth without a matching increase in manual work. These are targets, not
+            measured results yet.</p>
+          <div class="cs-visual-slot">Visual: Then (manual store-by-store) → Now (structured model) → Next (shared
+            forms, proposed)</div>
+        </div>
+
+        <!-- Next -->
+        <div class="cs-block cs-nav-next">
+          <a href="viasat.html" class="next-link">
+            <span class="next-label">Next case study</span>
+            <span class="next-title">Homepage Strategy &amp; Redesign — Viasat &rarr;</span>
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Samuel Do</p>
+  </footer>
+
+  <script>
+    (function () {
+      const PASSWORD = "cloudy";
+      const gate = document.getElementById('csGate');
+      const locked = document.getElementById('csLocked');
+      const form = document.getElementById('csGateForm');
+      const input = document.getElementById('csGateInput');
+      const error = document.getElementById('csGateError');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (input.value.trim().toLowerCase() === PASSWORD) {
+          gate.hidden = true;
+          locked.hidden = false;
+          error.classList.remove('is-visible');
+        } else {
+          error.classList.add('is-visible');
+          input.value = '';
+          input.focus();
+        }
+      });
+    })();
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homepage Strategy &amp; Redesign — Viasat · Samuel Do</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html">Samuel Do</a>
+      <a href="index.html#work">Work</a>
+      <a href="postcards.html">Postcards</a>
+      <a href="about.html">About</a>
+      <a href="mailto:you@email.com">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case-study">
+
+    <!-- Title -->
+    <section class="cs-header">
+      <p class="cs-company">Viasat</p>
+      <h1>Homepage Strategy &amp; Redesign</h1>
+      <p class="cs-subtitle">Market research-driven redesign for a leading satellite internet provider</p>
+    </section>
+
+    <!-- Two-column statement -->
+    <section class="cs-statement">
+      <div class="cs-statement-left">
+        <h2>The right product, reaching the wrong people.</h2>
+      </div>
+      <div class="cs-statement-right">
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Timeframe</span>
+          <span class="cs-detail-value">April 2021 — September 2021</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Context</span>
+          <span class="cs-detail-value">University project sponsored by Viasat.</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Role</span>
+          <span class="cs-detail-value">UX Researcher &amp; Strategist</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Thanks to</span>
+          <span class="cs-detail-value">Professor Michael Meyer, Neil McIver, Hannah Yick, Donna Kim, Steven Molotnikov,
+            Hannah Clemente, Katherine Ju, and Viasat's UX team</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-body" id="csBody">
+
+      <!-- Side nav: Full / TL;DR + section index (sticky) -->
+      <aside class="cs-controls">
+        <div class="cs-toggle" role="group" aria-label="Reading length">
+          <button type="button" class="cs-toggle-btn is-active" data-mode="full" aria-pressed="true">Full</button>
+          <button type="button" class="cs-toggle-btn" data-mode="tldr" aria-pressed="false">TL;DR</button>
+        </div>
+        <div class="cs-index" role="navigation" aria-label="Sections">
+          <a href="#overview">Overview</a>
+          <a href="#role" data-full-only>My Role</a>
+          <a href="#problem">Problem</a>
+          <a href="#research">Research</a>
+          <a href="#flow" data-full-only>UX Flow</a>
+          <a href="#shift">The Shift</a>
+          <a href="#outcome">Outcome</a>
+        </div>
+      </aside>
+
+      <div class="cs-content">
+
+        <div class="cs-block" id="overview">
+          <p class="cs-label">Overview</p>
+          <h2 class="cs-headline">A homepage that talked about plans to people asking about coverage.</h2>
+          <p>Viasat sells satellite internet to rural homes and small businesses where cable and fiber don't reach. Their
+            homepage led with plan comparisons. In this Viasat-sponsored university project, I led the research that
+            flipped it to <strong>audience-first</strong>: confirm availability, earn trust, then show plans.</p>
+        </div>
+
+        <div class="cs-block cs-full-only" id="role">
+          <p class="cs-label">My role</p>
+          <h2 class="cs-headline">I owned the research and the strategy it led to.</h2>
+          <ul>
+            <li>Interviewed Viasat's head of UX to align on business goals and audience assumptions</li>
+            <li>Ran market research to find and validate target customer segments</li>
+            <li>Facilitated synthesis sessions to surface themes</li>
+            <li>Mapped the existing UX flow to find where the homepage was losing people</li>
+            <li>Turned findings into strategic direction for the redesign</li>
+          </ul>
+          <p>Visual design was a team effort.</p>
+        </div>
+
+        <div class="cs-block" id="problem">
+          <p class="cs-label">The problem</p>
+          <h2 class="cs-headline">Visitors had basic questions. The homepage skipped them.</h2>
+          <p>The page assumed visitors already understood satellite internet and were ready to compare plans. Most
+            weren't.</p>
+          <img src="viasat-dish.png" alt="Satellite dish barely visible on a rural home" class="cs-image">
+          <p class="cs-image-caption">Viasat's core customer: rural homes where satellite is the only option.</p>
+          <div class="cs-callout">
+            <span class="cs-callout-label">What visitors were really asking</span>
+            <p><strong>Is this available where I live? Is it reliable? Is it worth it?</strong> The homepage answered
+              none of them.</p>
+          </div>
+        </div>
+
+        <div class="cs-block" id="research">
+          <p class="cs-label">Research</p>
+          <h2 class="cs-headline">What the business believed vs. what the data showed.</h2>
+          <p>A stakeholder interview with Viasat's UX lead surfaced the business's assumptions about its audience. Market
+            research then tested them: who searches for satellite internet, what words they use, and what holds them
+            back.</p>
+          <p class="cs-full-only">Synthesis didn't produce a deck of personas. It produced a <strong>prioritized list of
+              questions the homepage needed to answer, in order.</strong></p>
+        </div>
+
+        <!-- Insight cards (emoji on purpose: this study is meant to feel lighter) -->
+        <div class="cs-insights">
+          <div class="cs-insight-card">
+            <div class="cs-insight-icon">📍</div>
+            <h3>Audience mismatch</h3>
+            <p>The page spoke to people who already knew satellite internet, not the first-timers who needed it most.</p>
+          </div>
+          <div class="cs-insight-card">
+            <div class="cs-insight-icon">🤝</div>
+            <h3>Trust before plans</h3>
+            <p>Visitors needed to believe it was reliable before pricing meant anything.</p>
+          </div>
+          <div class="cs-insight-card">
+            <div class="cs-insight-icon">🔁</div>
+            <h3>Sequence is everything</h3>
+            <p>The fix wasn't new content. It was reordering what existed to match how a first-time visitor thinks.</p>
+          </div>
+        </div>
+
+        <div class="cs-block cs-full-only" id="flow">
+          <p class="cs-label">UX flow mapping</p>
+          <h2 class="cs-headline">The page pushed plans before people trusted it.</h2>
+          <p>Mapping the flow showed a structural problem: visitors hit plan selection before confirming availability or
+            seeing any proof of reliability. For an audience already skeptical of satellite, that order was costing
+            conversions.</p>
+          <img src="viasat-ux-flow.png" alt="Redesigned UX flow diagram" class="cs-image">
+          <p class="cs-image-caption">The redesigned flow: qualify the visitor first, then show plans.</p>
+        </div>
+
+        <!-- The shift: before -> after -->
+        <div class="cs-block" id="shift">
+          <p class="cs-label">The shift</p>
+          <h2 class="cs-headline">From product-first to audience-first.</h2>
+          <div class="cs-compare">
+            <div class="cs-compare-card">
+              <span class="cs-compare-step">Before · Viasat.com, 2021</span>
+              <h3>Product-first</h3>
+              <img src="viasat-before-homepage.png" class="cs-compare-img"
+                alt="Viasat's 2021 homepage, organized into product categories like Aviation and Defense (via the Wayback Machine)">
+              <p>Organized around Viasat's own business lines, from home internet to aviation and defense.</p>
+              <p class="cs-compare-note"><strong>The catch:</strong> first-time visitors couldn't tell if it was even
+                available to them.</p>
+            </div>
+            <div class="cs-compare-arrow" aria-hidden="true">&rarr;</div>
+            <div class="cs-compare-card is-after">
+              <span class="cs-compare-step">After · Our redesign</span>
+              <h3>Audience-first</h3>
+              <img src="viasat-after-survey.png" class="cs-compare-img"
+                alt="Redesigned homepage opening with a short survey: home or business, to find the right plan">
+              <p>Start with the visitor: a quick survey and availability check, then proof of reliability, then plans.</p>
+              <p class="cs-compare-note"><strong>The payoff:</strong> visitors get answers in the order they ask the
+                questions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-block" id="outcome">
+          <p class="cs-label">Outcome</p>
+          <h2 class="cs-headline">Research that gave the design team a clear direction.</h2>
+          <p>The redesign led with a <strong>location-based availability check</strong>, tackled reliability concerns
+            directly, and saved plan comparison for later, once visitors had enough context.</p>
+          <img src="viasat-designs-clean.png" alt="Final Viasat homepage design directions" class="cs-image">
+          <img src="viasat-availability.gif" alt="Location-based availability check design" class="cs-image">
+          <div class="cs-callout">
+            <span class="cs-callout-label">What happened next</span>
+            <p>Viasat later redesigned its own homepage around similar principles.</p>
+          </div>
+          <p class="cs-full-only">As research lead, I measured success by whether the design team had clear, actionable
+            direction, and whether the final design reflected the research. It did.</p>
+        </div>
+
+        <!-- Next -->
+        <div class="cs-block cs-nav-next">
+          <a href="sony.html" class="next-link">
+            <span class="next-label">Next case study</span>
+            <span class="next-title">Health &amp; Wellness Research — Sony + UCSD Design Lab &rarr;</span>
+          </a>
+        </div>
+
+      </div><!-- /.cs-content -->
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Samuel Do</p>
+  </footer>
+
+  <script src="case-study.js"></script>
+
+</body>
+
+</html>

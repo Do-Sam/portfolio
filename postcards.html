@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Postcards · Samuel Do</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=DM+Sans:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">Samuel Do</a>
+            <a href="index.html#work">Work</a>
+            <a href="postcards.html">Postcards</a>
+            <a href="about.html">About</a>
+            <a href="mailto:you@email.com">Contact</a>
+        </nav>
+    </header>
+
+    <main class="postcards-page">
+
+        <section class="pc-header">
+            <h1>Postcards</h1>
+            <p class="pc-intro">A running collection of food, games, and trails worth remembering.</p>
+        </section>
+
+        <section class="pc-filters">
+            <button class="pc-filter is-active" data-filter="all">All</button>
+            <button class="pc-filter" data-filter="Food">Food</button>
+            <button class="pc-filter" data-filter="Games">Games</button>
+            <button class="pc-filter" data-filter="Hikes">Hikes</button>
+        </section>
+
+        <section class="pc-board" id="pcBoard"></section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Samuel Do</p>
+    </footer>
+
+    <div class="pc-modal" id="pcModal">
+        <div class="pc-modal-backdrop" data-close></div>
+
+        <button class="pc-nav-arrow pc-nav-prev" id="pcPrev" aria-label="Previous">&#8249;</button>
+        <button class="pc-nav-arrow pc-nav-next" id="pcNext" aria-label="Next">&#8250;</button>
+
+        <div class="pc-modal-card" role="dialog" aria-modal="true" aria-labelledby="pcModalTitle">
+            <button class="pc-modal-close" data-close aria-label="Close">&times;</button>
+
+            <aside class="pc-modal-side">
+                <p class="pc-modal-category" id="pcModalCategory"></p>
+                <h2 id="pcModalTitle"></h2>
+                <div class="pc-modal-detail">
+                    <div class="pc-detail-item">
+                        <span class="pc-detail-label">Date</span>
+                        <span class="pc-detail-value" id="pcModalDate"></span>
+                    </div>
+                    <div class="pc-detail-item">
+                        <span class="pc-detail-label">Location</span>
+                        <span class="pc-detail-value" id="pcModalLocation"></span>
+                    </div>
+                    <div class="pc-detail-item">
+                        <span class="pc-detail-label">Rating</span>
+                        <span class="pc-rating">
+                            <span class="pc-rating-num" id="pcModalRating"></span><span class="pc-rating-max"> /
+                                10</span>
+                        </span>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="pc-modal-main">
+                <div class="pc-modal-image">
+                    <img id="pcModalImg" src="" alt="" />
+                    <span class="pc-stamp" id="pcModalStamp"></span>
+                </div>
+                <p class="pc-modal-review" id="pcModalReview"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        //  YOUR POSTCARDS
+        //  Copy one block to add a new entry.
+        //  orientation: "landscape" or "portrait"
+        //  category: "Food", "Games", or "Hikes"
+        //  tape: "1", "2", or "3"  (varies the tape color)
+        // ============================================
+        const postcards = [
+            {
+                title: "Tonkotsu Ramen",
+                category: "Food",
+                image: "https://placehold.co/800x1000/EDE9E3/8a8578?text=Portrait",
+                orientation: "portrait",
+                date: "March 2026",
+                location: "Seattle, WA",
+                tape: "1",
+                rating: "8.3",
+                stamp: "Would return",
+                review: "Placeholder review. Rich, cloudy broth that clearly simmered for hours. The chashu fell apart the second my chopsticks touched it. Would happily wait in line again."
+            },
+            {
+                title: "Rattlesnake Ledge",
+                category: "Hikes",
+                image: "https://placehold.co/1000x667/EDE9E3/8a8578?text=Landscape",
+                orientation: "landscape",
+                date: "May 2026",
+                location: "North Bend, WA",
+                tape: "2",
+                rating: "9.2",
+                stamp: "Would recommend",
+                review: "Placeholder review. Short but steep. The payoff at the top is a wide-open view of the reservoir that makes the burning calves worth it. Go early to beat the crowd."
+            },
+            {
+                title: "Wingspan",
+                category: "Games",
+                image: "https://placehold.co/1000x667/EDE9E3/8a8578?text=Landscape",
+                orientation: "landscape",
+                date: "February 2026",
+                location: "Game night",
+                tape: "3",
+                rating: "7.1",
+                stamp: "Would return",
+                review: "Placeholder review. Beautiful engine-builder that somehow makes collecting birds feel strategic and tense. The component quality is unreal. Lost by two points and immediately wanted a rematch."
+            },
+            {
+                title: "Overhead Brunch",
+                category: "Food",
+                image: "https://placehold.co/800x1000/EDE9E3/8a8578?text=Portrait",
+                orientation: "portrait",
+                date: "April 2026",
+                location: "Capitol Hill",
+                tape: "2",
+                rating: "8.9",
+                stamp: "Would return",
+                review: "Placeholder review. The classic overhead phone shot for a reason. Everything on the table photographed better than it had any right to, and tasted even better."
+            },
+            {
+                title: "Danbo Troll",
+                category: "Hikes",
+                image: "https://placehold.co/1000x667/EDE9E3/8a8578?text=Landscape",
+                orientation: "landscape",
+                date: "June 2026",
+                location: "Issaquah, WA",
+                tape: "1",
+                rating: "8.4",
+                stamp: "Would recommend",
+                review: "Placeholder review. Watched the paragliders launch off the top while eating a sandwich. Worth the climb for the people-watching alone."
+            },
+            {
+                title: "Catan",
+                category: "Games",
+                image: "https://placehold.co/800x1000/EDE9E3/8a8578?text=Portrait",
+                orientation: "portrait",
+                date: "January 2026",
+                location: "Game night",
+                tape: "3",
+                rating: "7.1",
+                stamp: "Overrated tbh",
+                review: "Placeholder review. A classic for a reason. Ended three friendships and started two alliances. The robber is a menace and I mean that as a compliment."
+            }
+        ];
+
+        const board = document.getElementById('pcBoard');
+        const tilts = [-2.5, 1.8, -1.4, 2.2, -2.0, 1.2, -1.7, 2.6];
+
+        function buildCard(entry, i) {
+            const card = document.createElement('button');
+            card.className = 'pc-card';
+            card.dataset.category = entry.category;
+            card.dataset.orientation = entry.orientation;
+            card.dataset.index = i;
+            card.style.setProperty('--tilt', (tilts[i % tilts.length]) + 'deg');
+
+            card.innerHTML =
+                '<span class="pc-tape pc-tape-' + (entry.tape || '1') + '"></span>' +
+                '<div class="pc-card-image">' +
+                '<img src="' + entry.image + '" alt="' + entry.title + '" loading="lazy" />' +
+                '</div>' +
+                '<div class="pc-card-body">' +
+                '<h3>' + entry.title + '</h3>' +
+                '<p class="pc-card-meta">' + entry.date + ' &middot; ' + entry.location + '</p>' +
+                '</div>';
+
+            card.addEventListener('click', () => openModal(i));
+            return card;
+        }
+
+        function renderCards() {
+            board.innerHTML = '';
+            postcards.forEach((entry, i) => board.appendChild(buildCard(entry, i)));
+        }
+        renderCards();
+
+        const filterButtons = document.querySelectorAll('.pc-filter');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('is-active'));
+                btn.classList.add('is-active');
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.pc-card').forEach(card => {
+                    const matches = filter === 'all' || card.dataset.category === filter;
+                    card.classList.toggle('is-hidden', !matches);
+                });
+            });
+        });
+
+        const modal = document.getElementById('pcModal');
+        const modalImg = document.getElementById('pcModalImg');
+        const modalCategory = document.getElementById('pcModalCategory');
+        const modalTitle = document.getElementById('pcModalTitle');
+        const modalDate = document.getElementById('pcModalDate');
+        const modalLocation = document.getElementById('pcModalLocation');
+        const modalReview = document.getElementById('pcModalReview');
+        let currentIndex = 0;
+
+        function fillModal(i) {
+            const entry = postcards[i];
+            currentIndex = i;
+            modalImg.src = entry.image;
+            modalImg.alt = entry.title;
+            modalCategory.textContent = entry.category;
+            modalTitle.textContent = entry.title;
+            modalDate.textContent = entry.date;
+            modalLocation.textContent = entry.location;
+            modalReview.textContent = entry.review;
+            document.getElementById('pcModalRating').textContent = entry.rating;
+            document.getElementById('pcModalStamp').textContent = entry.stamp;
+        }
+
+        function openModal(i) {
+            fillModal(i);
+            modal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            modal.classList.remove('is-open');
+            document.body.style.overflow = '';
+        }
+        function step(dir) {
+            let next = currentIndex + dir;
+            if (next < 0) next = postcards.length - 1;
+            if (next >= postcards.length) next = 0;
+            fillModal(next);
+        }
+
+        document.getElementById('pcPrev').addEventListener('click', () => step(-1));
+        document.getElementById('pcNext').addEventListener('click', () => step(1));
+        modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModal));
+        document.addEventListener('keydown', (e) => {
+            if (!modal.classList.contains('is-open')) return;
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft') step(-1);
+            if (e.key === 'ArrowRight') step(1);
+        });
+    </script>
+
+</body>
+
+</html>

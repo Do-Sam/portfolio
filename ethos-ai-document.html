@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Contracting for Dealerships — Ethos Group · Samuel Do</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html">Samuel Do</a>
+      <a href="index.html#work">Work</a>
+      <a href="postcards.html">Postcards</a>
+      <a href="about.html">About</a>
+      <a href="mailto:you@email.com">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case-study">
+
+    <!-- Title -->
+    <section class="cs-header">
+      <p class="cs-company">Ethos Group</p>
+      <h1>Digital Contracting for Dealerships</h1>
+      <p class="cs-subtitle">Taking an AI-assisted deal document system from first concept to full market release</p>
+    </section>
+
+    <!-- Two-column statement -->
+    <section class="cs-statement">
+      <div class="cs-statement-left">
+        <h2>The challenge wasn't digitizing paperwork. It was building a deal that knows what's missing.</h2>
+      </div>
+      <div class="cs-statement-right">
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Timeframe</span>
+          <span class="cs-detail-value">2023 — Present<br />Full market release: March 2026</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Context</span>
+          <span class="cs-detail-value">Replacing the paper folder behind every car sale with one shared digital workspace.</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Role</span>
+          <span class="cs-detail-value">Lead Product Designer</span>
+        </div>
+        <div class="cs-detail-row">
+          <span class="cs-detail-label">Thanks to</span>
+          <span class="cs-detail-value">Levi Clark, Jon Larman, and the Ethos design and engineering teams</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-body" id="csBody">
+
+      <!-- Side nav: Full / TL;DR + section index (sticky) -->
+      <aside class="cs-controls">
+        <div class="cs-toggle" role="group" aria-label="Reading length">
+          <button type="button" class="cs-toggle-btn is-active" data-mode="full" aria-pressed="true">Full</button>
+          <button type="button" class="cs-toggle-btn" data-mode="tldr" aria-pressed="false">TL;DR</button>
+        </div>
+        <div class="cs-index" role="navigation" aria-label="Sections">
+          <a href="#overview">Overview</a>
+          <a href="#impact">Impact</a>
+          <a href="#industry" data-gated data-full-only>Industry</a>
+          <a href="#userbase" data-gated data-full-only>Userbase</a>
+          <a href="#problem" data-gated>Problem</a>
+          <a href="#approach" data-gated data-full-only>Approach</a>
+          <a href="#evolution" data-gated>Evolution</a>
+          <a href="#features" data-gated>Key Features</a>
+          <a href="#pushback" data-gated>Pushback</a>
+          <a href="#outcome" data-gated>Outcome</a>
+        </div>
+      </aside>
+
+      <div class="cs-content">
+
+      <!-- ===== PUBLIC TEASER ===== -->
+
+      <div class="cs-block" id="overview">
+        <p class="cs-label">Overview</p>
+        <h2 class="cs-headline">From zero to full market release: replacing the paper deal jacket.</h2>
+        <p>Behind every car sale is a folder of paperwork, the <strong>deal jacket</strong>, covering compliance, lender requirements, and signatures as it passes between finance and insurance (F&amp;I), accounting, and sales. I led product design for a brand-new product that turns that
+          process into one connected digital workflow, <strong>from the first concept through full market
+            release</strong> and the iterations after.</p>
+        <p class="cs-full-only">The goal wasn't simply to digitize documents. It was to help dealerships know whether a
+          deal was actually ready to move forward.</p>
+      </div>
+
+      <div class="cs-block" id="impact">
+        <p class="cs-label">Impact</p>
+        <h2 class="cs-headline">From full release to everyday workflow in six months.</h2>
+        <!-- TODO Samuel: get Ethos approval before publishing these figures -->
+        <div class="cs-stats">
+          <div class="cs-stat">
+            <span class="cs-stat-num">89</span>
+            <span class="cs-stat-label">dealerships live, with 51 more in setup</span>
+          </div>
+          <div class="cs-stat">
+            <span class="cs-stat-num">78%</span>
+            <span class="cs-stat-label">of deals at live dealerships run through it</span>
+          </div>
+          <div class="cs-stat">
+            <span class="cs-stat-num">11K+</span>
+            <span class="cs-stat-label">deals processed in a single month</span>
+          </div>
+          <div class="cs-stat">
+            <span class="cs-stat-num">37K</span>
+            <span class="cs-stat-label">forms configured in the Forms Library</span>
+          </div>
+        </div>
+        <p class="cs-footnote">Full market release March 2026. Dealerships and adoption as of September 2026; deal volume from
+          August 2026; forms as of July 2025.</p>
+      </div>
+
+      <!-- Password gate -->
+      <div class="cs-gate" id="csGate">
+        <div class="cs-gate-inner">
+          <div class="cs-gate-lock" aria-hidden="true">&#128274;</div>
+          <h2>This case study contains protected work.</h2>
+          <p>The full study is available with a password. Reach out and I'll be glad to share it.</p>
+          <form class="cs-gate-form" id="csGateForm">
+            <input type="password" id="csGateInput" placeholder="Enter password" aria-label="Password"
+              autocomplete="off" />
+            <button type="submit">View case study</button>
+          </form>
+          <p class="cs-gate-error" id="csGateError">That's not the password. Try again, or reach out.</p>
+        </div>
+      </div>
+
+      <!-- ===== GATED CONTENT ===== -->
+      <div class="cs-locked" id="csLocked" hidden>
+
+        <div class="cs-block cs-full-only" id="industry">
+          <p class="cs-label">Industry context</p>
+          <h2 class="cs-headline">There's no such thing as a standard deal jacket.</h2>
+          <p>Every dealership relies on a set of forms that changes with the <strong>vehicle, customer, lender,
+              transaction type, state, and the store's own practices</strong>. One missing or outdated form can delay
+            funding or invalidate a deal.</p>
+          <p class="cs-full-only">Much of that knowledge lived in physical paperwork, disconnected systems, and people's
+            heads.</p>
+        </div>
+
+        <div class="cs-block cs-full-only" id="userbase">
+          <p class="cs-label">Userbase</p>
+          <h2 class="cs-headline">One deal, three departments, three definitions of "done."</h2>
+          <p>This wasn't a document tool for one role. It's a shared workflow connecting departments with different
+            responsibilities and priorities.</p>
+          <div class="cs-users cs-users-3">
+            <div class="cs-user-card">
+              <span class="cs-user-type">Primary · Contracting</span>
+              <h3>F&amp;I Managers</h3>
+              <p>Generate contracts, review documents, collect signatures, and get the deal done before the customer
+                leaves.</p>
+            </div>
+            <div class="cs-user-card">
+              <span class="cs-user-type">Primary · Review</span>
+              <h3>Accounting</h3>
+              <p>Verify the deal is complete and correct, catch discrepancies, and prepare it for funding and titling.</p>
+            </div>
+            <div class="cs-user-card">
+              <span class="cs-user-type">Secondary · Setup</span>
+              <h3>Dealership Admins</h3>
+              <p>Set up the store's forms and the rules for which ones each deal needs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-block cs-full-only" id="role">
+          <p class="cs-label">My role</p>
+          <h2 class="cs-headline">I designed the interaction model around the AI, not the AI itself.</h2>
+          <p>Partnering with product and engineering, I owned how documents entered the system, how identification results
+            were shown, how users corrected mistakes, and how documents flowed into signing and the handoff to accounting.</p>
+          <ul>
+            <li>Problem framing and workflow architecture</li>
+            <li>Information architecture and interaction design</li>
+            <li>AI-assisted identification and human-review experiences</li>
+            <li>Document statuses, rules, and recovering from errors</li>
+            <li>Extending the existing design system</li>
+            <li>Post-launch iteration from dealership and internal feedback</li>
+          </ul>
+        </div>
+
+        <div class="cs-block" id="problem">
+          <p class="cs-label">The problem</p>
+          <h2 class="cs-headline">Automate the paperwork without taking away control.</h2>
+          <p>Employees needed to know which documents were <strong>required</strong>, whether the right version was
+            <strong>present</strong>, what was still <strong>missing</strong>, and what was <strong>ready to hand off</strong>.
+          </p>
+          <div class="cs-callout">
+            <span class="cs-callout-label">The tension</span>
+            <p>Automation could remove repetitive work, but in a process where one mistake can delay or invalidate a deal,
+              users couldn't be asked to blindly trust it.</p>
+          </div>
+        </div>
+
+        <!-- Insight cards -->
+        <div class="cs-insights">
+          <div class="cs-insight-card">
+            <div class="cs-insight-icon">01</div>
+            <h3>Automate the routine, expose the uncertain</h3>
+            <p>Automate recognizable paperwork, and give users a clear path to review anything the AI isn't sure about.</p>
+          </div>
+          <div class="cs-insight-card">
+            <div class="cs-insight-icon">02</div>
+            <h3>Status isn't useful without a next action</h3>
+            <p>"Missing," "Needs Review," and "Ready to Sign" describe state, not what the user should do next.</p>
+          </div>
+          <div class="cs-insight-card">
+            <div class="cs-insight-icon">03</div>
+            <h3>Flexibility creates complexity</h3>
+            <p>Every store has its own forms and rules. Users shouldn't have to understand the logic underneath.</p>
+          </div>
+        </div>
+
+        <div class="cs-block cs-full-only" id="approach">
+          <p class="cs-label">Design approach</p>
+          <h2 class="cs-headline">I started by understanding the deal, not designing the screen.</h2>
+          <p>I mapped how documents move through a dealership and how each role touches the same deal. That separated
+            the workflow users see from the rules the system had to manage underneath.</p>
+          <p class="cs-full-only">The system had to know a dealership's paperwork before it could automate anything, so we built around a Forms Library: one place for every form a store uses. Everything else, from requirements to AI identification, builds on it.</p>
+        </div>
+
+        <!-- Evolution: before -> after (carousel visuals go in each card later) -->
+        <div class="cs-block" id="evolution">
+          <p class="cs-label">Evolution</p>
+          <h2 class="cs-headline">From managing documents to completing deals.</h2>
+          <p>Early design work focused on making paperwork easier to collect, identify, and organize. But better document
+            management alone didn't answer the real question: <strong>is this deal ready to move forward?</strong></p>
+          <p class="cs-full-only">That shifted the product toward one connected experience that brings documents,
+            requirements, and deal status together.</p>
+          <div class="cs-compare">
+            <div class="cs-compare-card">
+              <span class="cs-compare-step">Where we started</span>
+              <h3>Document-centered</h3>
+              <div class="cs-visual-slot cs-visual-slot-sm">Visual coming</div>
+              <p>Upload, identify, and organize paperwork so it's easy to find within a deal.</p>
+              <p class="cs-compare-note"><strong>The limit:</strong> users still had to work out for themselves whether
+                the deal was complete.</p>
+            </div>
+            <div class="cs-compare-arrow" aria-hidden="true">&rarr;</div>
+            <div class="cs-compare-card is-after">
+              <span class="cs-compare-step">Where we landed</span>
+              <h3>Deal-centered</h3>
+              <div class="cs-visual-slot cs-visual-slot-sm">Visual coming</div>
+              <p>Connect documents to what each deal requires, so missing or incorrect paperwork surfaces on its own.</p>
+              <p class="cs-compare-note"><strong>The payoff:</strong> F&amp;I and Accounting share one view of what's
+                complete, what's missing, and what needs attention.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key features: click a feature to see its visual -->
+        <div class="cs-block" id="features">
+          <p class="cs-label">Key features</p>
+          <h2 class="cs-headline">Fast when the system is sure. Supportive when it isn't.</h2>
+          <div class="cs-features">
+            <div class="cs-feature-list" role="tablist" aria-label="Key features">
+              <button type="button" class="cs-feature-tab is-active" role="tab" aria-selected="true" data-feature="0">
+                <span class="cs-feature-num">01</span> AI document identification
+              </button>
+              <button type="button" class="cs-feature-tab" role="tab" aria-selected="false" data-feature="1">
+                <span class="cs-feature-num">02</span> Review &amp; resolution
+              </button>
+              <button type="button" class="cs-feature-tab" role="tab" aria-selected="false" data-feature="2">
+                <span class="cs-feature-num">03</span> Forms Library
+              </button>
+              <button type="button" class="cs-feature-tab" role="tab" aria-selected="false" data-feature="3">
+                <span class="cs-feature-num">04</span> Deal requirements &amp; status
+              </button>
+            </div>
+            <div class="cs-feature-panels">
+              <div class="cs-feature-panel is-active" role="tabpanel">
+                <p>Patent-approved AI identification recognizes uploaded paperwork and files it into the deal automatically,
+                  so routine documents need no manual sorting. By mid-2025 it had already organized <strong>11K
+                    deals</strong>.</p>
+                <div class="cs-visual-slot">Visual coming: AI identification</div>
+              </div>
+              <div class="cs-feature-panel" role="tabpanel" hidden>
+                <p>When the AI isn't sure, or a document has a problem, users can see what's wrong and fix it: relabel a document, resolve mismatched details, or replace a document. Each correction improves future
+                  identification.</p>
+                <div class="cs-visual-slot">Visual coming: review &amp; resolution</div>
+              </div>
+              <div class="cs-feature-panel" role="tabpanel" hidden>
+                <p>A dealership's forms live in one place, and everything else in setup builds on them. Dealerships have configured <strong>37K forms</strong>.</p>
+                <div class="cs-visual-slot">Visual coming: Forms Library</div>
+              </div>
+              <div class="cs-feature-panel" role="tabpanel" hidden>
+                <p>Each deal knows what it requires, so users can see what's missing, what needs review, and what's ready
+                  to sign.</p>
+                <div class="cs-visual-slot">Visual coming: deal status</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-block" id="pushback">
+          <p class="cs-label">What shipping taught us</p>
+          <h2 class="cs-headline">Detecting a problem isn't the same as helping someone fix it.</h2>
+          <p>As the product grew, "Needs Review" became a catch-all. Serious problems, like mismatched details, sat in the same list as routine checks and duplicate uploads.</p>
+          <div class="cs-callout">
+            <span class="cs-callout-label">But wait…</span>
+            <p>Research showed users focused on <strong>"Missing"</strong>, while other unresolved issues were easy to
+              overlook. Broad labels didn't say how urgent something was, who owned it, or what to do next.</p>
+          </div>
+          <div class="cs-callout">
+            <span class="cs-callout-label">The reframe</span>
+            <p>We shifted from "what state is this in?" to <strong>what happens next, who owns it, and can the deal safely
+                proceed?</strong></p>
+          </div>
+          <p class="cs-full-only">It's the clearest example of how my thinking evolved: design, ship, observe how the
+            system actually behaves, and update my thinking, rather than assuming version one solved everything.</p>
+          <!-- TODO: "Pushback from users" carousel goes here. -->
+          <div class="cs-visual-slot">Visual coming: pushback from users (carousel)</div>
+        </div>
+
+        <div class="cs-block" id="outcome">
+          <p class="cs-label">Outcome</p>
+          <h2 class="cs-headline">From a new idea to the way dealerships close deals.</h2>
+          <p>The product now covers identifying, organizing, validating, signing, and delivering a deal's documents.
+            Six months after its March 2026 full market release, it was live at <strong>89 dealerships</strong>,
+            with 51 more in setup, and <strong>52 were running 90%+ of their deals through it</strong>. Its AI identification is
+            patent approved. Dealerships reported that cleaning up a deal's paperwork dropped to minutes, with some deals
+            funding within hours of the customer leaving.</p>
+          <!-- TODO Samuel: quotes need approval; kept anonymous (role only, no dealership names) -->
+          <div class="cs-quotes">
+            <blockquote class="cs-quote">
+              <p>"I know my compliance and where I stand on everything before the deal ever leaves my office."</p>
+              <cite>F&amp;I Manager, multi-store dealer group</cite>
+            </blockquote>
+            <blockquote class="cs-quote">
+              <p>"Before, half of your emails, half of your communications with a store were about things that were
+                missing. Now we're actually getting in and making sure everything's compliant, as opposed to just looking
+                for missing stuff."</p>
+              <cite>Accounting &amp; title team, multi-store dealer group</cite>
+            </blockquote>
+          </div>
+          <div class="cs-callout cs-full-only">
+            <span class="cs-callout-label">What I'd do differently</span>
+            <p>Measurement was a weak spot: we weren't tracking the right data early on, so I couldn't tie changes in contracting time or errors to the design. Today I'd define the metrics alongside the workflow: how often users correct the AI, time to complete a deal, issues still open at handoff, and deals sent back by accounting.</p>
+          </div>
+        </div>
+
+        <!-- Next -->
+        <div class="cs-block cs-nav-next">
+          <a href="ethos-deal-ops.html" class="next-link">
+            <span class="next-label">Next case study</span>
+            <span class="next-title">Deal Jacket Setup & Document Rules — Ethos Group &rarr;</span>
+          </a>
+        </div>
+
+      </div>
+      </div><!-- /.cs-content -->
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Samuel Do</p>
+  </footer>
+
+  <script src="case-study.js"></script>
+
+</body>
+
+</html>
