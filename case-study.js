@@ -268,3 +268,27 @@
     refresh();
   });
 })();
+
+// Annotated screenshots: pins on the image + matching notes list
+(function () {
+  document.querySelectorAll('.cs-annot').forEach(function (annot) {
+    const notes = annot.nextElementSibling && annot.nextElementSibling.classList.contains('cs-notes')
+      ? annot.nextElementSibling : null;
+    const pins = annot.querySelectorAll('.cs-pin');
+    function setActive(n) {
+      pins.forEach(function (p) { p.classList.toggle('is-active', p.dataset.pin === n); });
+      if (notes) notes.querySelectorAll('li').forEach(function (li) {
+        li.classList.toggle('is-active', li.dataset.pin === n);
+      });
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function (e) { e.stopPropagation(); setActive(p.dataset.pin); });
+      p.addEventListener('mouseenter', function () { setActive(p.dataset.pin); });
+    });
+    if (notes) notes.querySelectorAll('li').forEach(function (li) {
+      li.addEventListener('click', function () { setActive(li.dataset.pin); });
+      li.addEventListener('mouseenter', function () { setActive(li.dataset.pin); });
+    });
+    if (pins.length) setActive(pins[0].dataset.pin);
+  });
+})();

@@ -326,27 +326,66 @@
           <p class="cs-full-only">It's the clearest example of how my thinking evolved: design, ship, observe how the
             system actually behaves, and update my thinking, rather than assuming version one solved everything.</p>
           <!-- Pushback carousel: swipe or use the arrows; tap an image to enlarge -->
+          <p class="cs-annot-hint">Hover or tap the numbers to see what didn&rsquo;t work and what changed.</p>
           <div class="cs-carousel" aria-roledescription="carousel" aria-label="How Needs Review evolved">
             <div class="cs-carousel-track" tabindex="0">
               <figure class="cs-slide">
                 <span class="cs-slide-step">01 · Shipped: review split by task</span>
-                <img src="images/ethos/pushback-2-not-identified.png" class="cs-shot" alt="Needs Review split into Not Identified, Resolve Conflicts, and Assign to Packets tabs" loading="lazy">
+                <div class="cs-annot">
+                  <img src="images/ethos/pushback-2-not-identified.png" class="cs-shot" alt="Needs Review split into Not Identified, Resolve Conflicts, and Assign to Packets tabs" loading="lazy">
+                  <button type="button" class="cs-pin" data-pin="1" style="--x:9.3%;--y:14.7%;--w:43.5%;--h:5%" aria-label="Note 1"><span>1</span></button>
+                  <button type="button" class="cs-pin" data-pin="2" style="--x:13.5%;--y:57.6%;--w:59%;--h:4.2%" aria-label="Note 2"><span>2</span></button>
+                </div>
+                <ol class="cs-notes">
+                  <li data-pin="1"><span class="cs-note-num">1</span><span>Review is split into three clear jobs, each with a count of what's left.</span></li>
+                  <li data-pin="2"><span class="cs-note-num">2</span><span>One question and one button per file: tell the AI what it couldn't identify.</span></li>
+                </ol>
                 <figcaption>Needs Review launched as clear jobs, starting with pages the AI couldn't identify.</figcaption>
               </figure>
               <figure class="cs-slide">
                 <span class="cs-slide-step">02 · Shipped: resolving conflicts</span>
-                <img src="images/ethos/pushback-3-resolve-conflicts.png" class="cs-shot" alt="Resolve Conflicts screen comparing duplicate versions of a form with Keep and Archive controls" loading="lazy">
+                <div class="cs-annot">
+                  <img src="images/ethos/pushback-3-resolve-conflicts.png" class="cs-shot" alt="Resolve Conflicts screen comparing duplicate versions of a form with Keep and Archive controls" loading="lazy">
+                  <button type="button" class="cs-pin" data-pin="1" style="--x:11%;--y:30.3%;--w:20%;--h:38.5%" aria-label="Note 1"><span>1</span></button>
+                  <button type="button" class="cs-pin" data-pin="2" style="--x:34.3%;--y:30.5%;--w:10.9%;--h:2.9%" aria-label="Note 2"><span>2</span></button>
+                </div>
+                <ol class="cs-notes">
+                  <li data-pin="1"><span class="cs-note-num">1</span><span>Every form that showed up more than once, listed in one place.</span></li>
+                  <li data-pin="2"><span class="cs-note-num">2</span><span>Versions side by side with a simple Keep or Archive choice.</span></li>
+                </ol>
                 <figcaption>When the same form showed up more than once, users compared versions and chose what to keep.</figcaption>
               </figure>
               <figure class="cs-slide">
-                <span class="cs-slide-step">03 · Then it became a catch-all</span>
-                <img src="images/ethos/pushback-1-catch-all.png" class="cs-shot" alt="Deal jacket with a single Needs Review folder at the top of the document list" loading="lazy">
+                <span class="cs-slide-step cs-step-issue">03 · Then it became a catch-all</span>
+                <div class="cs-annot">
+                  <img src="images/ethos/pushback-1-catch-all.png" class="cs-shot" alt="Deal jacket with a single Needs Review folder at the top of the document list" loading="lazy">
+                  <button type="button" class="cs-pin cs-pin--issue" data-pin="1" style="--x:1.7%;--y:19.9%;--w:33.2%;--h:11%" aria-label="Note 1"><span>1</span></button>
+                  <button type="button" class="cs-pin cs-pin--issue" data-pin="2" style="--x:13.6%;--y:73%;--w:4.9%;--h:14.6%" aria-label="Note 2"><span>2</span></button>
+                  <button type="button" class="cs-pin cs-pin--issue" data-pin="3" style="--x:43.4%;--y:20.3%;--w:10.8%;--h:4%" aria-label="Note 3"><span>3</span></button>
+                </div>
+                <ol class="cs-notes">
+                  <li data-pin="1"><span class="cs-note-num cs-pin--issue">1</span><span>One "Needs Review" folder ended up holding every kind of issue, big or small.</span></li>
+                  <li data-pin="2"><span class="cs-note-num cs-pin--issue">2</span><span>Warning icons said something was wrong, but not what, or what to do about it.</span></li>
+                  <li data-pin="3"><span class="cs-note-num cs-pin--issue">3</span><span>Statuses described the document, not the next step someone had to take.</span></li>
+                </ol>
                 <figcaption>As the product grew, more kinds of issues landed under Needs Review: unidentified pages, duplicates, and real discrepancies, all at the same level.</figcaption>
               </figure>
               <figure class="cs-slide">
                 <span class="cs-slide-step">04 · Proposed: every status has a next step</span>
-                <img src="images/ethos/pushback-4-proposed.png" class="cs-shot" alt="Proposed document view with specific issue labels and a panel showing what each document satisfies" loading="lazy">
-                <figcaption>Each document says what's wrong ("Co-buyer signature needed"), what requirement it satisfies, and where it lives.</figcaption>
+                <div class="cs-annot">
+                  <img src="images/ethos/pushback-4-proposed.png" class="cs-shot" alt="Proposed document view with specific issue labels and a panel showing what each document satisfies" loading="lazy">
+                  <button type="button" class="cs-pin" data-pin="1" style="--x:1.1%;--y:26.1%;--w:17.6%;--h:4.9%" aria-label="Note 1"><span>1</span></button>
+                  <button type="button" class="cs-pin" data-pin="2" style="--x:1.1%;--y:83.2%;--w:17.6%;--h:4.9%" aria-label="Note 2"><span>2</span></button>
+                  <button type="button" class="cs-pin" data-pin="3" style="--x:77.8%;--y:18%;--w:20%;--h:7.6%" aria-label="Note 3"><span>3</span></button>
+                  <button type="button" class="cs-pin" data-pin="4" style="--x:77.8%;--y:2.1%;--w:20%;--h:13.6%" aria-label="Note 4"><span>4</span></button>
+                </div>
+                <ol class="cs-notes">
+                  <li data-pin="1"><span class="cs-note-num">1</span><span>Issue labels say exactly what's wrong, like "Co-buyer signature needed."</span></li>
+                  <li data-pin="2"><span class="cs-note-num">2</span><span>Missing documents show up right in the list instead of hiding in a folder.</span></li>
+                  <li data-pin="3"><span class="cs-note-num">3</span><span>Every document shows which requirement it satisfies.</span></li>
+                  <li data-pin="4"><span class="cs-note-num">4</span><span>And every packet it lives in, so nothing gets lost between steps.</span></li>
+                </ol>
+                <figcaption>The proposed view turns every status into a clear next step.</figcaption>
               </figure>
             </div>
             <div class="cs-carousel-controls">

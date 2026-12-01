@@ -2854,3 +2854,77 @@ nav.hm-dots a:hover {
   .hm-cover .hm-badge-mark { padding: 5px; }
   .hm-cover .hm-badge-mark img { height: 20px; }
 }
+
+/* ============================================
+   ANNOTATED SCREENSHOTS (pins + notes)
+   ============================================ */
+.cs-annot { position: relative; margin-top: 12px; }
+.cs-annot .cs-shot { margin-top: 0; aspect-ratio: auto; display: block; width: 100%; }
+.cs-annot-hint { font-size: 14px; color: #8a8578; margin-top: 18px; }
+
+.cs-pin {
+  --pin: var(--accent);
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: var(--w); height: var(--h);
+  padding: 0; border: 0; background: none;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.cs-pin--issue { --pin: #C2410C; }
+/* highlight box (shown when active) */
+.cs-pin::before {
+  content: '';
+  position: absolute; inset: -4px;
+  border: 2px solid var(--pin);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--pin) 10%, transparent);
+  opacity: 0; transform: scale(0.98);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+/* numbered marker */
+.cs-pin span {
+  position: absolute; top: -12px; right: -12px;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--pin); color: #fff;
+  font: 600 13px 'DM Sans', sans-serif;
+  box-shadow: 0 0 0 3px #fff, 0 4px 10px rgba(6,13,25,0.25);
+  transition: transform 0.2s ease;
+}
+.cs-pin:hover span, .cs-pin:focus-visible span { transform: scale(1.12); }
+.cs-pin:hover::before { opacity: 0.6; transform: none; }
+.cs-pin.is-active::before { opacity: 1; transform: none; }
+.cs-pin.is-active span { transform: scale(1.12); }
+.cs-pin:focus-visible { outline: none; }
+.cs-pin:focus-visible::before { opacity: 1; transform: none; }
+.cs-motion .cs-pin.is-active span { animation: cs-pin-pulse 1.6s ease-out 1; }
+@keyframes cs-pin-pulse {
+  0% { box-shadow: 0 0 0 3px #fff, 0 0 0 3px color-mix(in srgb, var(--pin) 60%, transparent); }
+  100% { box-shadow: 0 0 0 3px #fff, 0 0 0 16px transparent; }
+}
+
+.cs-notes { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; }
+.cs-notes li {
+  display: flex; gap: 12px; align-items: flex-start;
+  font-size: 15px; line-height: 1.5; color: #555;
+  padding: 8px 10px; border-radius: 8px; cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.cs-notes li:hover { background: rgba(255,255,255,0.6); }
+.cs-notes li.is-active { background: #fff; color: var(--ink); }
+.cs-note-num {
+  flex: 0 0 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; margin-top: 1px;
+  background: var(--accent); color: #fff; font-size: 12px; font-weight: 600;
+}
+.cs-note-num.cs-pin--issue { background: #C2410C; }
+.cs-step-issue { color: #C2410C; }
+
+@media (max-width: 720px) {
+  .cs-pin span { width: 22px; height: 22px; font-size: 12px; top: -10px; right: -10px; }
+  .cs-notes li { font-size: 14px; padding: 6px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-pin::before, .cs-pin span, .cs-notes li { transition: none; }
+}
