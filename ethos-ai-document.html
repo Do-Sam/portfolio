@@ -68,9 +68,9 @@
         <div class="cs-index" role="navigation" aria-label="Sections">
           <a href="#overview">Overview</a>
           <a href="#impact">Impact</a>
-          <a href="#industry" data-gated data-full-only>Industry</a>
-          <a href="#userbase" data-gated data-full-only>Userbase</a>
-          <a href="#problem" data-gated>Problem</a>
+          <a href="#industry" data-full-only>Industry</a>
+          <a href="#userbase" data-full-only>Userbase</a>
+          <a href="#problem">Problem</a>
           <a href="#approach" data-gated data-full-only>Approach</a>
           <a href="#evolution" data-gated>Evolution</a>
           <a href="#features" data-gated>Key Features</a>
@@ -118,23 +118,6 @@
         <p class="cs-footnote">Full market release March 2026. Figures as of September 2026.</p>
       </div>
 
-      <!-- Password gate -->
-      <div class="cs-gate" id="csGate">
-        <div class="cs-gate-inner">
-          <div class="cs-gate-lock" aria-hidden="true">&#128274;</div>
-          <h2>This case study contains protected work.</h2>
-          <p>The full study is available with a password. Reach out and I'll be glad to share it.</p>
-          <form class="cs-gate-form" id="csGateForm">
-            <input type="password" id="csGateInput" placeholder="Enter password" aria-label="Password"
-              autocomplete="off" />
-            <button type="submit">View case study</button>
-          </form>
-          <p class="cs-gate-error" id="csGateError">That's not the password. Try again, or reach out.</p>
-        </div>
-      </div>
-
-      <!-- ===== GATED CONTENT ===== -->
-      <div class="cs-locked" id="csLocked" hidden>
 
         <div class="cs-block cs-full-only" id="industry">
           <p class="cs-label">Industry context</p>
@@ -218,6 +201,24 @@
           </div>
         </div>
 
+
+      <!-- Password gate -->
+      <div class="cs-gate" id="csGate">
+        <div class="cs-gate-inner">
+          <div class="cs-gate-lock" aria-hidden="true">&#128274;</div>
+          <h2>See how I solved it.</h2>
+          <p>The designs, screenshots, and outcomes are password protected. Reach out and I'll be glad to share it.</p>
+          <form class="cs-gate-form" id="csGateForm">
+            <input type="password" id="csGateInput" placeholder="Enter password" aria-label="Password"
+              autocomplete="off" />
+            <button type="submit">View case study</button>
+          </form>
+          <p class="cs-gate-error" id="csGateError">That's not the password. Try again, or reach out.</p>
+        </div>
+      </div>
+
+      <!-- ===== GATED CONTENT ===== -->
+      <div class="cs-locked" id="csLocked" hidden>
         <div class="cs-block cs-full-only" id="approach">
           <p class="cs-label">Design approach</p>
           <h2 class="cs-headline">I started by understanding the deal, not designing the screen.</h2>
