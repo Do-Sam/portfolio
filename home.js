@@ -87,6 +87,7 @@
         i = (i + 1) % words.length;
         verb.textContent = words[i];
         verb.classList.remove('is-out');
+        if (verb.parentElement) verb.parentElement.dataset.word = words[i];
       }, 250);
     }, 2400);
   }

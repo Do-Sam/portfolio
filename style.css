@@ -2959,3 +2959,104 @@ nav.hm-dots a:hover {
   color: #fff;
 }
 .cs-gate-email:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ============================================
+   BRAND: sd. mark home button
+   ============================================ */
+nav a.nav-home {
+  display: inline-flex;
+  line-height: 0;
+  border-radius: 10px;
+}
+nav a.nav-home:hover { opacity: 1; }
+.nav-mark {
+  display: block;
+  width: 40px;
+  height: 40px;
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+.nav-mark-dot { transform-box: fill-box; transform-origin: center; }
+nav a.nav-home:hover .nav-mark,
+nav a.nav-home:focus-visible .nav-mark { transform: rotate(-6deg) scale(1.06); }
+nav a.nav-home:hover .nav-mark-dot,
+nav a.nav-home:focus-visible .nav-mark-dot { animation: sd-dot-hop 0.6s ease 1; }
+nav a.nav-home:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@keyframes sd-dot-hop {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-7px); }
+  60% { transform: translateY(0); }
+  75% { transform: translateY(-2px); }
+}
+
+/* Contact line: a snack appears when the verb is "eat" */
+.hm-verb-wrap { position: relative; display: inline-block; }
+.hm-snack {
+  position: absolute;
+  left: 50%;
+  bottom: 88%;
+  width: 1.15em;
+  margin-left: -0.575em;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px) rotate(-25deg) scale(0.3);
+  transition: opacity 0.25s ease, transform 0.5s cubic-bezier(.34,1.56,.64,1);
+}
+.hm-snack svg { width: 100%; height: auto; display: block; }
+.hm-verb-wrap[data-word="eat"] .hm-snack {
+  opacity: 1;
+  transform: translateY(0) rotate(0) scale(1);
+  animation: hm-snack-wiggle 1.2s ease-in-out 0.45s 1;
+}
+@keyframes hm-snack-wiggle {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-4px) rotate(9deg); }
+  50% { transform: translateY(0) rotate(-7deg); }
+  75% { transform: translateY(-2px) rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-mark, .hm-snack { transition: none; }
+  nav a.nav-home:hover .nav-mark-dot, .hm-verb-wrap[data-word="eat"] .hm-snack { animation: none; }
+}
+
+/* ============================================
+   404: someone ate this page
+   ============================================ */
+.nf {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px 100px;
+}
+.nf-code {
+  display: flex;
+  align-items: center;
+  gap: 0.08em;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(110px, 24vw, 200px);
+  line-height: 1;
+  color: var(--accent);
+}
+.nf-donut {
+  width: 0.92em;
+  height: 0.92em;
+  display: block;
+  animation: nf-float 3.2s ease-in-out infinite;
+}
+@keyframes nf-float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-10px) rotate(6deg); }
+}
+.nf h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: clamp(32px, 6vw, 48px);
+  color: var(--ink);
+  margin: 28px 0 12px;
+}
+.nf p { font-size: 17px; color: #666; max-width: 440px; line-height: 1.6; }
+.nf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+@media (prefers-reduced-motion: reduce) { .nf-donut { animation: none; } }
