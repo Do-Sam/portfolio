@@ -3489,3 +3489,39 @@ header, main, footer, .hm main { max-width: 1376px; }
   .cs-body .cs-block > p, .cs-body .cs-block > ul { max-width: 72ch; }
   .hm-hero-line { font-size: clamp(30px, 3.4vw, 52px); }
 }
+
+/* ============ Honig-style scannable before/after ============ */
+.cs-pill {
+  display: inline-block; align-self: flex-start;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: 14px; font-weight: 500; line-height: 1.4; letter-spacing: 0;
+  text-transform: none; margin-bottom: 10px;
+}
+.cs-pill.is-bad { background: #FBD9D9; color: #8A1F1F; }
+.cs-pill.is-good { background: #D6F2D4; color: #1F5E24; }
+.cs-pill.is-neutral { background: #E6E3EE; color: #3E3654; }
+
+.cs-carousel--pairs { margin-top: 36px; }
+.cs-carousel-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+.cs-carousel-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--ink); margin: 0; }
+.cs-carousel--pairs .cs-carousel-controls { margin: 0; }
+.cs-carousel--pairs .cs-carousel-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  font-size: 18px; cursor: pointer; transition: background-color .2s, color .2s, opacity .2s;
+}
+.cs-carousel--pairs .cs-carousel-btn:hover:not(:disabled) { background: var(--ink); color: #fff; }
+.cs-carousel--pairs .cs-carousel-btn:disabled { opacity: .25; cursor: default; }
+.cs-carousel--pairs .cs-carousel-count { font-size: 13px; color: #8a8578; min-width: 40px; text-align: center; }
+.cs-pair { background: #E9E9EB; border-radius: 18px; padding: 44px 40px; }
+.cs-pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.cs-pair-side { display: flex; flex-direction: column; }
+.cs-pair-cap { font-size: 15px; line-height: 1.45; color: #3b3b3b; margin: 0 0 18px; max-width: none; }
+.cs-pair .cs-shot { margin: 0; border-radius: 10px; box-shadow: 0 8px 24px rgba(6,13,25,.10); background: #fff; aspect-ratio: auto; }
+@media (max-width: 720px) {
+  .cs-pair { padding: 24px 18px; }
+  .cs-pair-grid { grid-template-columns: 1fr; gap: 28px; }
+  .cs-carousel-title { font-size: 19px; }
+}
+/* compare cards: pill replaces the small caps step label */
+.cs-compare-card .cs-pill { margin-bottom: 12px; }
