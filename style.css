@@ -3060,3 +3060,10 @@ nav a.nav-home:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .nf p { font-size: 17px; color: #666; max-width: 440px; line-height: 1.6; }
 .nf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
 @media (prefers-reduced-motion: reduce) { .nf-donut { animation: none; } }
+
+/* Stacked before/after (wide diagrams) */
+.cs-compare.cs-compare--stack { grid-template-columns: 1fr; }
+.cs-compare--stack .cs-compare-arrow { transform: rotate(90deg); justify-self: center; }
+.cs-figure { margin: 28px 0 0; }
+.cs-figure figcaption { font-size: 14px; color: #8a8578; margin-top: 10px; }
+.cs-compare--stack .cs-compare-img { background: #fff; padding: 8px; box-sizing: border-box; }
