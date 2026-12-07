@@ -387,3 +387,24 @@
   if (!reduce) setTimeout(function idle() { summon(); setTimeout(idle, 14000); }, 4000);
   requestAnimationFrame(frame);
 })();
+
+// "View case study" label that follows the cursor over project covers
+(function () {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  const label = document.createElement('div');
+  label.className = 'hm-cursor-label';
+  label.textContent = 'View case study';
+  label.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(label);
+  let x = 0, y = 0, raf = 0;
+  const place = function () { raf = 0; label.style.left = x + 'px'; label.style.top = (y + 22) + 'px'; };
+  document.querySelectorAll('.hm-collage, .hm-cover').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { label.classList.add('is-on'); });
+    el.addEventListener('mouseleave', function () { label.classList.remove('is-on'); });
+    el.addEventListener('mousemove', function (e) {
+      x = e.clientX; y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(place);
+    });
+  });
+  window.addEventListener('scroll', function () { label.classList.remove('is-on'); }, { passive: true });
+})();
