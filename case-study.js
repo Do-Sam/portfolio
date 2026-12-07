@@ -322,3 +322,126 @@
     if (pins.length) setActive(pins[0].dataset.pin);
   });
 })();
+
+// Phones/tablets: compact "current section" bar with progress + a bottom sheet to jump
+(function () {
+  const controls = document.querySelector('.cs-controls');
+  const index = document.querySelector('.cs-index');
+  if (!controls || !index) return;
+  const links = Array.from(index.querySelectorAll('a'));
+  const items = links.map(function (a) {
+    return { label: a.textContent.trim(), sec: document.querySelector(a.getAttribute('href')), gated: a.hasAttribute('data-gated'), fullOnly: a.hasAttribute('data-full-only') };
+  });
+  const content = document.querySelector('.cs-content') || document.body;
+
+  const jump = document.createElement('button');
+  jump.type = 'button';
+  jump.className = 'cs-jump';
+  jump.setAttribute('aria-haspopup', 'dialog');
+  jump.innerHTML = '<span class="cs-jump-label"></span><span class="cs-jump-count"></span>' +
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  controls.insertBefore(jump, controls.firstChild);
+  const bar = document.createElement('span');
+  bar.className = 'cs-jump-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  bar.innerHTML = '<i></i>';
+  controls.appendChild(bar);
+
+  const sheet = document.createElement('div');
+  sheet.className = 'cs-sheet';
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  sheet.setAttribute('aria-label', 'Jump to section');
+  sheet.innerHTML = '<div class="cs-sheet-backdrop"></div><div class="cs-sheet-panel">' +
+    '<div class="cs-sheet-grab" aria-hidden="true"></div><p class="cs-sheet-title">Sections</p><ol class="cs-sheet-list"></ol></div>';
+  document.body.appendChild(sheet);
+  const list = sheet.querySelector('.cs-sheet-list');
+
+  function visible() {
+    return items.filter(function (it) { return it.sec && it.sec.offsetParent !== null; });
+  }
+  function currentOf(vis) {
+    let c = 0;
+    vis.forEach(function (it, i) { if (it.sec.getBoundingClientRect().top < 160) c = i; });
+    return c;
+  }
+  function update() {
+    const vis = visible();
+    if (!vis.length) return;
+    const c = currentOf(vis);
+    jump.querySelector('.cs-jump-label').textContent = vis[c].label;
+    jump.querySelector('.cs-jump-count').textContent = (c + 1) + ' of ' + vis.length;
+    jump.setAttribute('aria-label', 'Section ' + (c + 1) + ' of ' + vis.length + ': ' + vis[c].label + '. Jump to another section');
+    const r = content.getBoundingClientRect();
+    const total = r.height - window.innerHeight;
+    const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+    bar.firstChild.style.transform = 'scaleX(' + p + ')';
+  }
+  function build() {
+    const vis = visible();
+    const c = currentOf(vis);
+    list.innerHTML = '';
+    vis.forEach(function (it, i) {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cs-sheet-item' + (i < c ? ' is-done' : '') + (i === c ? ' is-current' : '');
+      b.innerHTML = '<span class="cs-sheet-mark" aria-hidden="true"></span><span class="cs-sheet-num">' + (i + 1) + '</span><span>' + it.label + '</span>';
+      if (i === c) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', function () {
+        close();
+        it.sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    // Before unlocking, list the locked sections too; tapping goes to the password gate
+    const gate = document.getElementById('csGate');
+    const csBody = document.querySelector('.cs-body');
+    const tldr = csBody && csBody.classList.contains('is-tldr');
+    const locked = items.filter(function (it) {
+      return it.gated && !(it.sec && it.sec.offsetParent !== null) && !(tldr && it.fullOnly);
+    });
+    if (gate && gate.offsetParent !== null && locked.length) {
+      const head = document.createElement('li');
+      head.className = 'cs-sheet-locked-head';
+      head.textContent = 'Password protected';
+      list.appendChild(head);
+      locked.forEach(function (it) {
+        const li = document.createElement('li');
+        li.className = 'is-locked';
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cs-sheet-item is-locked';
+        b.innerHTML = '<span class="cs-sheet-mark" aria-hidden="true"></span><span>' + it.label + '</span>';
+        b.setAttribute('aria-label', it.label + ', password protected. Go to the password form');
+        b.addEventListener('click', function () {
+          close();
+          gate.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+    }
+  }
+  function open() {
+    build();
+    sheet.classList.add('is-open');
+    document.documentElement.classList.add('cs-sheet-lock');
+    const cur = list.querySelector('.is-current');
+    if (cur) cur.focus({ preventScroll: true });
+  }
+  function close() {
+    sheet.classList.remove('is-open');
+    document.documentElement.classList.remove('cs-sheet-lock');
+    jump.focus({ preventScroll: true });
+  }
+  jump.addEventListener('click', open);
+  sheet.querySelector('.cs-sheet-backdrop').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.classList.contains('is-open')) close(); });
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  document.addEventListener('click', function () { requestAnimationFrame(update); });
+  document.addEventListener('submit', function () { requestAnimationFrame(update); });
+  update();
+})();
