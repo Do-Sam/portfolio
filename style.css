@@ -3281,3 +3281,12 @@ body.pcw-page { background: #F6F6F6; }
 @media (max-width: 420px) { .pcw-nav { gap: 12px; } .pcw-nav a { font-size: 14px; } }
 .pcw-foot { position: relative; z-index: 6; }
 .pcw-wrap { min-height: 0; }
+
+/* Site-wide sidebar (same as Postcards) */
+body.has-side { background: #F6F6F6; }
+@media (min-width: 821px) {
+  body.has-side { padding-left: 180px; }
+  body.has-side main { padding-top: 24px; }
+}
+body.has-side .hm-hero { border-top: 0; }
+body.has-side main > :first-child { border-top: 0; }
