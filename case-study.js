@@ -474,3 +474,25 @@
   document.addEventListener('submit', function () { requestAnimationFrame(mark); });
   mark();
 })();
+
+// Password gate fallback: copy email without showing it on the page
+document.querySelectorAll('.cs-gate-copy').forEach(function (btn) {
+  const label = btn.textContent;
+  btn.addEventListener('click', function () {
+    const email = btn.dataset.email;
+    const done = function () {
+      btn.textContent = 'Copied!';
+      btn.classList.add('is-copied');
+      setTimeout(function () { btn.textContent = label; btn.classList.remove('is-copied'); }, 1800);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(email).then(done, function () { window.prompt('Copy my email:', email); });
+    } else {
+      const t = document.createElement('textarea');
+      t.value = email; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { window.prompt('Copy my email:', email); }
+      document.body.removeChild(t);
+    }
+  });
+});
