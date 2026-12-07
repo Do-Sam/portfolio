@@ -445,3 +445,32 @@
   document.addEventListener('submit', function () { requestAnimationFrame(update); });
   update();
 })();
+
+// Locked sidebar links: mark the first one (for the divider label) and send clicks to the gate
+(function () {
+  const index = document.querySelector('.cs-index');
+  const gate = document.getElementById('csGate');
+  const csBody = document.querySelector('.cs-body');
+  if (!index || !gate || !csBody) return;
+  const gated = Array.from(index.querySelectorAll('a[data-gated]'));
+  function mark() {
+    let first = true;
+    gated.forEach(function (a) {
+      const shown = a.offsetParent !== null || getComputedStyle(a).display !== 'none';
+      a.classList.toggle('is-first-locked', first && shown && !csBody.classList.contains('is-unlocked'));
+      if (shown) first = false;
+    });
+  }
+  gated.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (csBody.classList.contains('is-unlocked')) return;
+      e.preventDefault();
+      gate.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const input = gate.querySelector('input');
+      if (input) setTimeout(function () { input.focus({ preventScroll: true }); }, 500);
+    });
+  });
+  document.addEventListener('click', function () { requestAnimationFrame(mark); });
+  document.addEventListener('submit', function () { requestAnimationFrame(mark); });
+  mark();
+})();
