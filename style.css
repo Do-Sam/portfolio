@@ -3659,3 +3659,11 @@ nav .nav-work-link:hover { opacity: 1; color: var(--accent); }
   .pc-modal.is-photo .pc-modal-side h2 { font-size: 19px; }
 }
 .pc-modal { z-index: 1000; }
+/* Phone: photo viewer arrows sit below the photo */
+@media (max-width: 720px) {
+  .pc-modal.is-photo { padding-bottom: 96px; }
+  .pc-modal.is-photo .pc-modal-image img { max-height: 64vh; }
+  .pc-modal.is-photo .pc-nav-arrow { position: fixed; top: auto; bottom: 28px; transform: none; width: 48px; height: 48px; }
+  .pc-modal.is-photo .pc-nav-prev { left: calc(50% - 64px); }
+  .pc-modal.is-photo .pc-nav-next { right: calc(50% - 64px); }
+}
