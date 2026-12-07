@@ -3330,3 +3330,29 @@ nav a[aria-current="page"] { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .hm-tree .tr-canopy, .hm-tree .tr-left, .hm-tree .tr-right, .hm-tree .tr-mid { animation: none; }
 }
+
+/* ============ Hero: Douglas fir + visitors ============ */
+.hm-scene { cursor: pointer; border-radius: 16px; -webkit-tap-highlight-color: transparent; }
+.hm-scene:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.hm-tree .tr-canopy { transform-origin: 210px 300px; animation: tr-sway 6s ease-in-out infinite; }
+.hm-scene.is-shaken .hm-tree > .tr .tr-canopy { animation: tr-shake 0.6s ease-in-out 1; }
+@keyframes tr-shake {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-2.2deg); } 45% { transform: rotate(1.8deg); }
+  70% { transform: rotate(-1deg); } 85% { transform: rotate(0.5deg); }
+}
+.hm-scene:hover .hm-tree > .tr .tr-canopy { animation-duration: 3s; }
+.hm-bird-wings { transform-box: fill-box; transform-origin: center bottom; animation: hm-flap 0.22s ease-in-out infinite alternate; }
+@keyframes hm-flap { from { transform: scaleY(1); } to { transform: scaleY(-0.6); } }
+.hm-raccoon-bob { }
+.hm-raccoon.is-walking .leg { transform-box: fill-box; transform-origin: top center; animation: hm-step 0.18s ease-in-out infinite alternate; }
+.hm-raccoon.is-walking .leg-b { animation-direction: alternate-reverse; }
+@keyframes hm-step { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+.hm-scene-hint {
+  text-align: center; font-size: 13px; color: #8a8578; margin-top: 4px;
+  transition: opacity 0.4s ease;
+}
+.hm-scene.has-played .hm-scene-hint { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .hm-bird-wings, .hm-raccoon.is-walking .leg { animation: none; }
+}

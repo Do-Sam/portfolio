@@ -92,3 +92,60 @@
     }, 2400);
   }
 })();
+
+// Douglas fir: tap for a visitor (bird flies out, or a raccoon scurries off)
+(function () {
+  const scene = document.querySelector('.hm-scene');
+  if (!scene) return;
+  const bird = scene.querySelector('.hm-bird');
+  const raccoon = scene.querySelector('.hm-raccoon');
+  const flip = scene.querySelector('.hm-raccoon-flip');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy = false;
+  let next = Math.random() < 0.5 ? 'bird' : 'raccoon';
+
+  function flyBird() {
+    const startX = 170 + Math.random() * 80;
+    const startY = 110 + Math.random() * 80;
+    const dir = Math.random() < 0.5 ? 1 : -1;
+    const a = bird.animate([
+      { transform: `translate(${startX}px, ${startY}px) scale(0.5)`, opacity: 0 },
+      { transform: `translate(${startX + dir * 30}px, ${startY - 30}px) scale(0.8)`, opacity: 1, offset: 0.15 },
+      { transform: `translate(${startX + dir * 140}px, ${startY - 100}px) scale(1)`, opacity: 1, offset: 0.6 },
+      { transform: `translate(${startX + dir * 260}px, ${startY - 190}px) scale(1.1)`, opacity: 0 }
+    ], { duration: reduce ? 1 : 2200, easing: 'cubic-bezier(.3,.1,.6,1)', fill: 'forwards' });
+    return a.finished;
+  }
+
+  function runRaccoon() {
+    const dir = Math.random() < 0.5 ? 1 : -1;
+    flip.setAttribute('transform', dir === 1 ? '' : 'scale(-1 1)');
+    const base = 300;
+    const hideX = 210 - dir * 6;
+    raccoon.classList.add('is-walking');
+    const a = raccoon.animate([
+      { transform: `translate(${hideX}px, ${base}px)`, opacity: 0 },
+      { transform: `translate(${210 + dir * 22}px, ${base}px)`, opacity: 1, offset: 0.18 },
+      { transform: `translate(${210 + dir * 30}px, ${base}px)`, opacity: 1, offset: 0.35 },
+      { transform: `translate(${210 + dir * 250}px, ${base}px)`, opacity: 0 }
+    ], { duration: reduce ? 1 : 2600, easing: 'ease-in', fill: 'forwards' });
+    return a.finished.then(() => raccoon.classList.remove('is-walking'));
+  }
+
+  function play() {
+    if (busy) return;
+    busy = true;
+    scene.classList.add('has-played');
+    scene.classList.remove('is-shaken');
+    void scene.offsetWidth;
+    scene.classList.add('is-shaken');
+    const run = next === 'bird' ? flyBird() : runRaccoon();
+    next = next === 'bird' ? 'raccoon' : 'bird';
+    run.then(() => { busy = false; }, () => { busy = false; });
+  }
+
+  scene.addEventListener('click', play);
+  scene.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); }
+  });
+})();
