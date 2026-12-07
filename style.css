@@ -3835,3 +3835,4 @@ nav .nav-work-link:hover { opacity: 1; color: var(--accent); }
   .cs-glance > div { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
   .cs-glance dd { font-size: 16px; }
 }
+.cs-body.is-tldr .cs-index a[data-full-only], .cs-body.is-tldr:not(.is-unlocked) .cs-index a[data-gated][data-full-only] { display: none; }
