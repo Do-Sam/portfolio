@@ -408,3 +408,15 @@
   });
   window.addEventListener('scroll', function () { label.classList.remove('is-on'); }, { passive: true });
 })();
+
+// Finish the instant jump to a #section when arriving from another page
+(function () {
+  const root = document.documentElement;
+  if (!root.classList.contains('hm-jump')) return;
+  const go = function () {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    setTimeout(function () { root.classList.remove('hm-jump'); }, 250);
+  };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();

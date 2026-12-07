@@ -3457,3 +3457,4 @@ nav a[aria-current="page"] { color: var(--accent); }
   .hc-top, .hc-tile, .hc-top img, .hc-tile img { transition: none; }
   .hc-top:hover, .hc-tile:hover, .hc-top:hover img, .hc-tile:hover img { transform: none; }
 }
+html.hm-jump { scroll-behavior: auto !important; scroll-snap-type: none !important; }
