@@ -3402,3 +3402,26 @@ nav a[aria-current="page"] { color: var(--accent); }
 @media (max-width: 720px) {
   .hm-dusk { margin-left: -20px; margin-right: -20px; border-radius: 0; }
 }
+
+/* ============ Home: Honig-style screenshot collages (Ethos covers) ============ */
+.hm-collage { display: grid; gap: 12px; text-decoration: none; transition: transform 0.3s ease; }
+.hc-top, .hc-tile { position: relative; overflow: hidden; background: #E9E9EB; border-radius: 16px; }
+.hc-top { aspect-ratio: 16 / 9.5; }
+.hc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hc-tile { aspect-ratio: 4 / 3; }
+.hc-top img, .hc-tile img {
+  position: absolute; display: block;
+  object-fit: cover; object-position: top left;
+  border-radius: 6px; background: #fff;
+  box-shadow: 0 10px 28px rgba(6, 13, 25, 0.14), 0 1px 3px rgba(6, 13, 25, 0.08);
+  transition: transform 0.45s ease;
+}
+.hc-back { width: 60%; aspect-ratio: 4 / 3; right: 5%; top: 9%; }
+.hc-front { width: 64%; aspect-ratio: 16 / 11; left: 5%; top: 16%; }
+.hc-tile img { width: 86%; aspect-ratio: 4 / 3; left: 7%; top: 12%; }
+.hm-project:hover .hm-collage { transform: translateY(-4px); }
+.hm-project:hover .hc-front { transform: translateY(-4px); }
+.hm-project:hover .hc-back { transform: translate(4px, -2px); }
+.hm-project:hover .hc-tile img { transform: translateY(-3px); }
+@media (max-width: 860px) { .hm-collage { order: -1; } }
+@media (prefers-reduced-motion: reduce) { .hm-collage, .hc-top img, .hc-tile img { transition: none; } }
