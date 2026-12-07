@@ -3385,3 +3385,20 @@ nav a[aria-current="page"] { color: var(--accent); }
   .hm-dots a.is-current { height: 30px; background: var(--accent); }
 }
 @media (max-width: 1240px) and (min-width: 861px) { .hm-dots { display: flex; } }
+
+/* ============ Hero: pixel-art Seattle at dusk ============ */
+.hm-dusk {
+  margin: 36px 0 0;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  line-height: 0;
+  box-shadow: 0 1px 0 rgba(6, 13, 25, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hm-dusk canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.hm-dusk:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(27, 24, 52, 0.18); }
+.hm-dusk:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 720px) {
+  .hm-dusk { margin-left: -20px; margin-right: -20px; border-radius: 0; }
+}

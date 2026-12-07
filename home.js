@@ -163,3 +163,189 @@
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); }
   });
 })();
+
+// Seattle at dusk: pixel-art hero scene
+(function () {
+  const canvas = document.getElementById('hmDusk');
+  if (!canvas) return;
+  const W = 240, H = 96;
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // seeded random so the scene is the same every visit
+  let seed = 7;
+  const rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+  const bg = document.createElement('canvas'); bg.width = W; bg.height = H;
+  const b = bg.getContext('2d');
+  const px = function (g, x, y, c) { g.fillStyle = c; g.fillRect(x, y, 1, 1); };
+  const rect = function (g, x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); };
+
+  // Sky: banded dusk gradient with checker dithering between bands
+  const bands = ['#1B1834', '#221E42', '#2C2550', '#3A2E5D', '#4E3666', '#6A4068', '#8C4C66', '#B25E61', '#D2735B', '#E8935A', '#F1AE66'];
+  const bandH = 6.4;
+  for (let y = 0; y < 72; y++) {
+    const f = y / bandH, i = Math.min(bands.length - 1, Math.floor(f)), t = f - i;
+    for (let x = 0; x < W; x++) {
+      let c = bands[i];
+      if (i < bands.length - 1) {
+        if (t > 0.55 && (x + y) % 2 === 0) c = bands[i + 1];
+        if (t > 0.8 && (x + y) % 2 === 1) c = bands[i + 1];
+      }
+      px(b, x, y, c);
+    }
+  }
+  // Moon
+  [[36,10,2],[35,11,1],[34,12,1],[34,13,1],[34,14,1],[35,15,1],[36,16,2]].forEach(function (m) { rect(b, m[0], m[1], m[2], 1, '#F6DFA0'); });
+  rect(b, 38, 16, 1, 1, '#F6DFA0'); rect(b, 37, 9, 1, 1, '#F6DFA0');
+
+  // Stars (kept for twinkling)
+  const stars = [];
+  for (let k = 0; k < 46; k++) stars.push([Math.floor(rnd() * W), Math.floor(rnd() * 34), rnd()]);
+
+  // Mount Rainier
+  const mx = 176;
+  for (let y = 34; y < 64; y++) {
+    const half = Math.floor((y - 34) * 1.9 + 2 + Math.sin(y * 1.7) * 1);
+    rect(b, mx - half, y, half * 2, 1, y < 41 ? '#D8C3E3' : (y < 44 && (y + mx) % 2 ? '#BFA6D0' : '#6E4E7C'));
+  }
+  // far hills
+  for (let x = 0; x < W; x++) {
+    const h = 60 + Math.round(Math.sin(x / 13) * 2 + Math.sin(x / 5.3) * 1);
+    rect(b, x, h, 1, 72 - h, '#4A3561');
+  }
+  // Elliott Bay: water band with shimmering reflections
+  rect(b, 0, 70, W, 8, '#33284F');
+  for (let y = 71; y < 78; y++) for (let x = (y % 2); x < W; x += 2) if (((x * 7 + y * 13) % 11) < 2) px(b, x, y, '#4B3B6B');
+  for (let x = 120; x < 140; x++) if (x % 2 === 0) px(b, x, 72 + (x % 3), '#7A5A7E');
+  // Skyline
+  const city = '#2E2448';
+  let x0 = 54;
+  const heights = [10, 16, 12, 22, 14, 26, 18, 12, 20, 9, 15, 11];
+  heights.forEach(function (h, idx) {
+    const w = 5 + (idx % 3);
+    rect(b, x0, 70 - h, w, h, city);
+    for (let wy = 70 - h + 2; wy < 68; wy += 3) for (let wx = x0 + 1; wx < x0 + w - 1; wx += 2) if (rnd() < 0.35) px(b, wx, wy, '#F5C86A');
+    x0 += w + 1;
+  });
+  // Space Needle
+  const nx = 128;
+  rect(b, nx, 30, 2, 40, '#2A2142');           // core
+  for (let y = 46; y < 70; y++) { const o = Math.floor((y - 46) / 4); px(b, nx - 1 - o, y, '#2A2142'); px(b, nx + 2 + o, y, '#2A2142'); }
+  rect(b, nx - 2, 52, 6, 1, '#2A2142');
+  rect(b, nx - 6, 28, 14, 1, '#2A2142'); rect(b, nx - 5, 27, 12, 1, '#2A2142'); rect(b, nx - 4, 29, 10, 1, '#2A2142');
+  rect(b, nx - 3, 26, 8, 1, '#2A2142'); rect(b, nx, 19, 2, 7, '#2A2142'); rect(b, nx, 17, 1, 2, '#2A2142');
+  rect(b, nx - 4, 28, 1, 1, '#F5C86A'); rect(b, nx - 1, 28, 1, 1, '#F5C86A'); rect(b, nx + 3, 28, 1, 1, '#F5C86A');
+
+  // Douglas fir treeline
+  const fir = function (cx, base, hgt, col) {
+    for (let y = 0; y < hgt; y++) {
+      const t = y / hgt;
+      let half = Math.floor(t * hgt * 0.32) + 1;
+      if (y % 3 === 2) half = Math.max(1, half - 1);
+      rect(b, cx - half, base - hgt + y, half * 2 + 1, 1, col);
+    }
+    rect(b, cx, base, 1, 2, col);
+  };
+  [[4,78,20],[12,78,26],[21,78,18],[30,78,30],[40,78,22],[50,78,17],[205,78,16],[214,78,24],[224,78,19],[233,78,28]].forEach(function (f) { fir(f[0], f[1], f[2], '#1E1931'); });
+
+  // Ground: sidewalk + road
+  rect(b, 0, 78, W, 3, '#2E2649'); rect(b, 0, 78, W, 1, '#3A3159');
+  rect(b, 0, 81, W, 15, '#1D1832');
+  for (let x = 4; x < W; x += 14) rect(b, x, 88, 6, 1, '#3A3159');
+
+  // Café
+  const cx0 = 168, cw = 32, top = 58;
+  rect(b, cx0, top, cw, 20, '#3A2D55');
+  rect(b, cx0 - 1, top - 2, cw + 2, 2, '#2A2142');
+  for (let i = 0; i < cw; i++) rect(b, cx0 + i, top + 3, 1, 3, Math.floor(i / 3) % 2 ? '#F4B9A0' : '#8A4B78');
+  rect(b, cx0 + 3, top + 7, 16, 9, '#FFD27A');                  // window
+  rect(b, cx0 + 3, top + 11, 16, 1, '#E8A94E');
+  rect(b, cx0 + 8, top + 10, 3, 6, '#7A4A3C'); rect(b, cx0 + 8, top + 9, 3, 1, '#7A4A3C'); // person in window
+  rect(b, cx0 + 23, top + 7, 6, 13, '#2A2142'); px(b, cx0 + 27, top + 13, '#F5C86A'); // door
+  // tiny "CAFE" sign
+  const sign = ['111 111 111 111', '1   1 1 1   1  ', '1   111 11  11 ', '1   1 1 1   1  ', '111 1 1 1   111'];
+  sign.forEach(function (row, ry) { [...row].forEach(function (ch, rx) { if (ch === '1') px(b, cx0 + 8 + rx, top - 9 + ry, '#FFD9A0'); }); });
+  rect(b, cx0 + 6, top - 11, 19, 1, '#2A2142'); rect(b, cx0 + 6, top - 3, 19, 1, '#2A2142');
+  rect(b, cx0 + 26, top - 6, 2, 4, '#2A2142');                  // chimney
+
+  // Streetlamp + glow
+  const lx = 160;
+  rect(b, lx, 54, 1, 24, '#2A2142'); rect(b, lx - 3, 54, 4, 1, '#2A2142'); rect(b, lx - 4, 55, 2, 1, '#F7D98E');
+  for (let gy = 52; gy < 66; gy++) for (let gx = lx - 10; gx < lx + 5; gx++) {
+    const d = Math.hypot(gx - (lx - 3), gy - 57);
+    if (d < 6 && (gx + gy) % 2 === 0) b.fillStyle = 'rgba(247,217,142,0.28)', b.fillRect(gx, gy, 1, 1);
+  }
+  for (let gx = lx - 8; gx < lx + 3; gx++) if (gx % 2 === 0) b.fillStyle = 'rgba(247,217,142,0.25)', b.fillRect(gx, 79, 1, 1);
+
+  // Sprites
+  const raccoon = ['..##........', '.#####..#.#.', '########.#.#', '.#o###oo#...', '.#.#..#.#...'];
+  const birdUp = ['#...#', '.#.#.', '..#..'];
+  const birdDn = ['.....', '.###.', '#.#.#'];
+
+  let t = 0, visitor = null, next = 'raccoon', last = 0;
+  const steam = [];
+
+  function drawSprite(map, ox, oy, col, flip) {
+    map.forEach(function (row, ry) {
+      [...row].forEach(function (ch, rx) {
+        if (ch === '.') return;
+        const xx = flip ? ox + (row.length - 1 - rx) : ox + rx;
+        ctx.fillStyle = ch === 'o' ? '#1A1426' : col;
+        ctx.fillRect(Math.round(xx), Math.round(oy + ry), 1, 1);
+      });
+    });
+  }
+
+  function frame(now) {
+    if (now - last < 90) { requestAnimationFrame(frame); return; }
+    last = now; t++;
+    ctx.drawImage(bg, 0, 0);
+    stars.forEach(function (s) {
+      const on = reduce ? 1 : (Math.sin(t * 0.25 + s[2] * 20) + 1) / 2;
+      ctx.fillStyle = on > 0.75 ? '#FFF6E0' : (on > 0.35 ? '#B9AFD0' : '#5E5384');
+      ctx.fillRect(s[0], s[1], 1, 1);
+    });
+    // Needle beacon
+    if (Math.floor(t / 6) % 2 === 0) { ctx.fillStyle = '#FF6B5A'; ctx.fillRect(128, 16, 1, 1); }
+    // chimney steam
+    if (!reduce && t % 3 === 0) steam.push({ x: 195 + (Math.random() < 0.5 ? 0 : 1), y: 49, life: 0 });
+    for (let i = steam.length - 1; i >= 0; i--) {
+      const s = steam[i]; s.life++; s.y -= 0.5; s.x += Math.sin((s.life + i) * 0.5) * 0.35;
+      if (s.life > 22) { steam.splice(i, 1); continue; }
+      ctx.fillStyle = 'rgba(230,220,240,' + (0.5 - s.life / 50) + ')'; ctx.fillRect(Math.round(s.x), Math.round(s.y), 1, 1);
+    }
+    // visitor
+    if (visitor) {
+      visitor.x += visitor.v;
+      if (visitor.kind === 'raccoon') {
+        const bob = (t % 2);
+        drawSprite(raccoon, visitor.x, 74 + bob * 0 - 1, '#5B5670', visitor.v < 0);
+        ctx.fillStyle = '#D9D3E6'; ctx.fillRect(Math.round(visitor.x + (visitor.v < 0 ? 1 : 10)), 75, 1, 1);
+      } else {
+        visitor.y += visitor.vy;
+        drawSprite(t % 4 < 2 ? birdUp : birdDn, visitor.x, visitor.y, '#120F22', false);
+      }
+      if (visitor.x < -16 || visitor.x > W + 16 || visitor.y < -6) visitor = null;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function summon() {
+    if (visitor) return;
+    if (next === 'raccoon') {
+      const ltr = Math.random() < 0.5;
+      visitor = { kind: 'raccoon', x: ltr ? -12 : W + 2, v: ltr ? 1.6 : -1.6 };
+      next = 'bird';
+    } else {
+      visitor = { kind: 'bird', x: 40 + Math.random() * 60, y: 46, v: 1.4, vy: -0.6 };
+      next = 'raccoon';
+    }
+  }
+
+  const wrap = canvas.parentElement;
+  wrap.addEventListener('click', summon);
+  wrap.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); summon(); } });
+  if (!reduce) setTimeout(function idle() { summon(); setTimeout(idle, 14000); }, 4000);
+  requestAnimationFrame(frame);
+})();
