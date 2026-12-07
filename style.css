@@ -3624,3 +3624,38 @@ nav .nav-work-link:hover { opacity: 1; color: var(--accent); }
 
 /* Stronger bold for scannable key phrases */
 .cs-block strong, .hm-desc strong, .cs-notes strong, .cs-pair-cap strong { font-weight: 700; color: var(--ink); }
+
+/* Postcards: full-screen photo viewer for Pictures */
+.pc-modal.is-photo { padding: 3vh 4vw; }
+.pc-modal.is-photo .pc-modal-backdrop { background: rgba(12, 10, 16, 0.92); backdrop-filter: blur(4px); }
+.pc-modal.is-photo .pc-modal-card {
+  flex-direction: column; align-items: center;
+  background: transparent; box-shadow: none; border-radius: 0;
+  max-width: none; width: auto; max-height: none; overflow: visible;
+}
+.pc-modal.is-photo .pc-modal-main { order: 1; padding: 0; overflow: visible; flex: none; }
+.pc-modal.is-photo .pc-modal-image { background: none; margin: 0; border-radius: 6px; }
+.pc-modal.is-photo .pc-modal-image img {
+  max-height: 84vh; max-width: 92vw; width: auto; height: auto; border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.pc-modal.is-photo .pc-modal-review:empty { display: none; }
+.pc-modal.is-photo .pc-modal-side {
+  order: 2; flex: none; width: 100%; background: none; border: 0;
+  padding: 16px 2px 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px;
+}
+.pc-modal.is-photo .pc-modal-category { display: none; }
+.pc-modal.is-photo .pc-modal-side h2 { color: #fff; font-size: 22px; margin: 0; }
+.pc-modal.is-photo .pc-modal-detail { flex-direction: row; gap: 18px; }
+.pc-modal.is-photo .pc-detail-label { display: none; }
+.pc-modal.is-photo .pc-detail-value { color: rgba(255, 255, 255, 0.72); font-size: 15px; }
+.pc-modal.is-photo .pc-modal-close {
+  position: fixed; top: 20px; right: 24px; width: 40px; height: 40px;
+  background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 24px; transition: background-color .2s;
+}
+.pc-modal.is-photo .pc-modal-close:hover { background: rgba(255, 255, 255, 0.28); }
+@media (max-width: 720px) {
+  .pc-modal.is-photo .pc-modal-image img { max-height: 72vh; }
+  .pc-modal.is-photo .pc-modal-side h2 { font-size: 19px; }
+}
+.pc-modal { z-index: 1000; }

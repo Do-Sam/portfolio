@@ -21,7 +21,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=DM+Sans:wght@400;500;700&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261207g" />
+    <link rel="stylesheet" href="style.css?v=20261207i" />
 </head>
 
 <body class="pcw-page has-side">
@@ -230,6 +230,7 @@
         function fillModal(i) {
             const entry = postcards[i];
             currentIndex = i;
+            modal.classList.toggle('is-photo', entry.category !== 'Food');
             modalImg.src = entry.image;
             modalImg.alt = entry.title;
             modalCategory.textContent = entry.category === 'Food' ? 'Food' : 'Pictures';
