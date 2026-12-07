@@ -3525,3 +3525,11 @@ header, main, footer, .hm main { max-width: 1376px; }
 }
 /* compare cards: pill replaces the small caps step label */
 .cs-compare-card .cs-pill { margin-bottom: 12px; }
+.cs-pair .cs-annot { margin-top: 0; }
+.cs-pair .cs-notes { margin-top: 12px; }
+.cs-pair .cs-notes li:hover { background: rgba(255,255,255,0.55); }
+.cs-pair .cs-notes li.is-active { background: #fff; }
+/* project dots sit just outside the wider content column */
+@media (min-width: 861px) {
+  .hm-dots { right: max(10px, calc((100vw - 1280px) / 2 - 40px)); }
+}

@@ -21,7 +21,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=DM+Sans:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261207b" />
+  <link rel="stylesheet" href="style.css?v=20261207c" />
 </head>
 
 <body class="has-side">
@@ -343,6 +343,7 @@
           </div>
           <p class="cs-full-only">It's the clearest example of how my thinking evolved: design, ship, observe how the
             system actually behaves, and update my thinking, rather than assuming version one solved everything.</p>
+          <p class="cs-annot-hint">Hover or tap the numbers to see what didn&rsquo;t work and what changed.</p>
           <div class="cs-carousel cs-carousel--pairs" aria-roledescription="carousel" aria-label="How Needs Review evolved">
             <div class="cs-carousel-head">
               <p class="cs-carousel-title">Getting pushback from users</p>
@@ -356,28 +357,66 @@
               <figure class="cs-slide cs-pair">
                 <div class="cs-pair-grid">
                   <div class="cs-pair-side">
-                    <span class="cs-pill is-neutral">Shipped</span>
-                    <p class="cs-pair-cap">Not Identified: tell the AI what it missed</p>
-                    <img src="images/ethos/pushback-2-not-identified.webp" class="cs-shot" alt="Needs Review split into Not Identified, Resolve Conflicts, and Assign to Packets tabs" loading="lazy">
+                    <span class="cs-pill is-bad">Before feedback</span>
+                    <p class="cs-pair-cap">One catch-all folder for every issue</p>
+                    <div class="cs-annot">
+                  <img src="images/ethos/pushback-1-catch-all.webp" class="cs-shot" alt="Deal jacket with a single Needs Review folder at the top of the document list" loading="lazy">
+                  <button type="button" class="cs-pin cs-pin--issue" data-pin="1" style="--x:1.7%;--y:19.9%;--w:33.2%;--h:11%" aria-label="Note 1"><span>1</span></button>
+                  <button type="button" class="cs-pin cs-pin--issue" data-pin="2" style="--x:13.6%;--y:73%;--w:4.9%;--h:14.6%" aria-label="Note 2"><span>2</span></button>
+                  <button type="button" class="cs-pin cs-pin--issue" data-pin="3" style="--x:43.4%;--y:20.3%;--w:10.8%;--h:4%" aria-label="Note 3"><span>3</span></button>
+                </div>
+                <ol class="cs-notes">
+                  <li data-pin="1"><span class="cs-note-num cs-pin--issue">1</span><span>One "Needs Review" folder ended up holding every kind of issue, big or small.</span></li>
+                  <li data-pin="2"><span class="cs-note-num cs-pin--issue">2</span><span>Warning icons said something was wrong, but not what, or what to do about it.</span></li>
+                  <li data-pin="3"><span class="cs-note-num cs-pin--issue">3</span><span>Statuses described the document, not the next step someone had to take.</span></li>
+                </ol>
                   </div>
                   <div class="cs-pair-side">
-                    <span class="cs-pill is-neutral">Shipped</span>
-                    <p class="cs-pair-cap">Resolve Conflicts: keep or archive duplicates</p>
-                    <img src="images/ethos/pushback-3-resolve-conflicts.webp" class="cs-shot" alt="Resolve Conflicts tab comparing duplicate versions with Keep and Archive" loading="lazy">
+                    <span class="cs-pill is-good">After feedback · Proposed</span>
+                    <p class="cs-pair-cap">Each issue says what&rsquo;s wrong and what to do</p>
+                    <div class="cs-annot">
+                  <img src="images/ethos/pushback-4-proposed.webp" class="cs-shot" alt="Proposed document view with specific issue labels and a panel showing what each document satisfies" loading="lazy">
+                  <button type="button" class="cs-pin" data-pin="1" style="--x:1.1%;--y:26.1%;--w:17.6%;--h:4.9%" aria-label="Note 1"><span>1</span></button>
+                  <button type="button" class="cs-pin" data-pin="2" style="--x:1.1%;--y:83.2%;--w:17.6%;--h:4.9%" aria-label="Note 2"><span>2</span></button>
+                  <button type="button" class="cs-pin" data-pin="3" style="--x:77.8%;--y:18%;--w:20%;--h:7.6%" aria-label="Note 3"><span>3</span></button>
+                  <button type="button" class="cs-pin" data-pin="4" style="--x:77.8%;--y:2.1%;--w:20%;--h:13.6%" aria-label="Note 4"><span>4</span></button>
+                </div>
+                <ol class="cs-notes">
+                  <li data-pin="1"><span class="cs-note-num">1</span><span>Issue labels say exactly what's wrong, like "Co-buyer signature needed."</span></li>
+                  <li data-pin="2"><span class="cs-note-num">2</span><span>Missing documents show up right in the list instead of hiding in a folder.</span></li>
+                  <li data-pin="3"><span class="cs-note-num">3</span><span>Every document shows which requirement it satisfies.</span></li>
+                  <li data-pin="4"><span class="cs-note-num">4</span><span>And every packet it lives in, so nothing gets lost between steps.</span></li>
+                </ol>
                   </div>
                 </div>
               </figure>
               <figure class="cs-slide cs-pair">
                 <div class="cs-pair-grid">
                   <div class="cs-pair-side">
-                    <span class="cs-pill is-bad">Before feedback</span>
-                    <p class="cs-pair-cap">One catch-all folder for every issue</p>
-                    <img src="images/ethos/pushback-1-catch-all.webp" class="cs-shot" alt="A single Needs Review folder holding every kind of issue" loading="lazy">
+                    <span class="cs-pill is-neutral">Shipped</span>
+                    <p class="cs-pair-cap">Not Identified: tell the AI what it missed</p>
+                    <div class="cs-annot">
+                  <img src="images/ethos/pushback-2-not-identified.webp" class="cs-shot" alt="Needs Review split into Not Identified, Resolve Conflicts, and Assign to Packets tabs" loading="lazy">
+                  <button type="button" class="cs-pin" data-pin="1" style="--x:9.3%;--y:14.7%;--w:43.5%;--h:5%" aria-label="Note 1"><span>1</span></button>
+                  <button type="button" class="cs-pin" data-pin="2" style="--x:13.5%;--y:57.6%;--w:59%;--h:4.2%" aria-label="Note 2"><span>2</span></button>
+                </div>
+                <ol class="cs-notes">
+                  <li data-pin="1"><span class="cs-note-num">1</span><span>Review is split into three clear jobs, each with a count of what's left.</span></li>
+                  <li data-pin="2"><span class="cs-note-num">2</span><span>One question and one button per file: tell the AI what it couldn't identify.</span></li>
+                </ol>
                   </div>
                   <div class="cs-pair-side">
-                    <span class="cs-pill is-good">After feedback · Proposed</span>
-                    <p class="cs-pair-cap">Each issue says what&rsquo;s wrong and what to do</p>
-                    <img src="images/ethos/pushback-4-proposed.webp" class="cs-shot" alt="Proposed view with specific issue labels and where each document lives" loading="lazy">
+                    <span class="cs-pill is-neutral">Shipped</span>
+                    <p class="cs-pair-cap">Resolve Conflicts: keep or archive duplicates</p>
+                    <div class="cs-annot">
+                  <img src="images/ethos/pushback-3-resolve-conflicts.webp" class="cs-shot" alt="Resolve Conflicts screen comparing duplicate versions of a form with Keep and Archive controls" loading="lazy">
+                  <button type="button" class="cs-pin" data-pin="1" style="--x:11%;--y:30.3%;--w:20%;--h:38.5%" aria-label="Note 1"><span>1</span></button>
+                  <button type="button" class="cs-pin" data-pin="2" style="--x:34.3%;--y:30.5%;--w:10.9%;--h:2.9%" aria-label="Note 2"><span>2</span></button>
+                </div>
+                <ol class="cs-notes">
+                  <li data-pin="1"><span class="cs-note-num">1</span><span>Every form that showed up more than once, listed in one place.</span></li>
+                  <li data-pin="2"><span class="cs-note-num">2</span><span>Versions side by side with a simple Keep or Archive choice.</span></li>
+                </ol>
                   </div>
                 </div>
               </figure>
@@ -431,7 +470,7 @@
     <p>© 2026 Samuel Do</p>
   </footer>
 
-  <script src="case-study.js?v=20261207b"></script>
+  <script src="case-study.js?v=20261207c"></script>
 
 </body>
 
