@@ -3621,3 +3621,6 @@ nav .nav-work-link:hover { opacity: 1; color: var(--accent); }
   .cs-controls { top: 92px; }
 }
 @media (max-width: 720px) { .cs-controls { top: 66px; } }
+
+/* Stronger bold for scannable key phrases */
+.cs-block strong, .hm-desc strong, .cs-notes strong, .cs-pair-cap strong { font-weight: 700; color: var(--ink); }
