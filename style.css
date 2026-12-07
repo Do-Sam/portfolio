@@ -3356,3 +3356,32 @@ nav a[aria-current="page"] { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .hm-bird-wings, .hm-raccoon.is-walking .leg { animation: none; }
 }
+/* Douglas fir v2: tall spire */
+.hm-scene { width: min(300px, 70vw); }
+.hm-tree .tr-trunk { fill: #2E4A3B; }
+.hm-tree-reflect .tr-trunk { fill: #2E4A3B; }
+
+/* ============ Home: Honig-style snap scroll through projects ============ */
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  html.hm-snap { scroll-snap-type: y mandatory; }
+  html.hm-snap .hm-hero { scroll-snap-align: start; scroll-margin-top: 120px; }
+  html.hm-snap .hm-project { scroll-snap-align: start; }
+  html.hm-snap .hm-about, html.hm-snap .hm-contact { scroll-snap-align: start; }
+  html.hm-snap body > footer { scroll-snap-align: end; }
+}
+@media (min-width: 861px) {
+  .hm-project {
+    min-height: 100vh; min-height: 100svh;
+    align-content: center;
+    padding: 64px 0;
+  }
+  .hm-project-text { position: static; }
+  .hm-dots {
+    top: 96px; transform: none;
+    right: max(14px, calc((100vw - 1080px) / 2 + 14px));
+    gap: 10px;
+  }
+  .hm-dots a { width: 10px; height: 10px; background: #d6d6d6; }
+  .hm-dots a.is-current { height: 30px; background: var(--accent); }
+}
+@media (max-width: 1240px) and (min-width: 861px) { .hm-dots { display: flex; } }
