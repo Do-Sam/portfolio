@@ -51,13 +51,27 @@
     }, { rootMargin: '-45% 0px -45% 0px' });
     projects.forEach(function (p) { spy.observe(p); });
   }
-  // Show dots only while the work section is on screen
-  const work = document.getElementById('work');
+  // Show dots only while a case study fills the screen
   const dotNav = document.querySelector('.hm-dots');
-  if (work && dotNav && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      dotNav.classList.toggle('is-visible', entries[0].isIntersecting);
-    }, { rootMargin: '-30% 0px -30% 0px' }).observe(work);
+  if (dotNav && projects.length) {
+    let ticking = false;
+    const update = function () {
+      ticking = false;
+      const mid = window.innerHeight / 2;
+      let inside = false;
+      projects.forEach(function (p) {
+        const r = p.getBoundingClientRect();
+        if (r.top <= mid && r.bottom >= mid) inside = true;
+      });
+      const first = projects[0].getBoundingClientRect();
+      const last = projects[projects.length - 1].getBoundingClientRect();
+      dotNav.classList.toggle('is-visible', inside && first.top <= window.innerHeight * 0.25 && last.bottom >= window.innerHeight * 0.4);
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 
   // Fade sections up as they scroll into view
