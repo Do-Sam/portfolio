@@ -420,3 +420,15 @@
   };
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
+
+// Whole project card opens its case study
+document.querySelectorAll('.hm-card').forEach(function (card) {
+  const link = card.querySelector('.hm-btn');
+  if (!link) return;
+  card.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    const sel = window.getSelection && String(window.getSelection());
+    if (sel) return;
+    if (e.metaKey || e.ctrlKey) window.open(link.href, '_blank'); else location.href = link.href;
+  });
+});
