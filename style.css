@@ -3846,3 +3846,6 @@ nav .nav-work-link:hover { opacity: 1; color: var(--accent); }
 }
 .cs-gate-alt button:hover, .cs-gate-alt a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .cs-gate-alt button.is-copied { color: #2f7a3a; text-decoration: none; }
+@media (max-width: 720px) {
+  .cs-gate-alt button, .cs-gate-alt a { display: inline-block; padding: 10px 6px; margin: -10px -2px; }
+}
