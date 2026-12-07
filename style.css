@@ -3309,3 +3309,24 @@ body.has-side main > :first-child { border-top: 0; }
 nav a[aria-current="page"] { color: var(--accent); }
 .pcw-page .pcw-wrap { margin: 24px auto 0; max-width: 1080px; padding: 0 48px; }
 @media (max-width: 720px) { .pcw-page .pcw-wrap { padding: 0; margin-top: 8px; } }
+
+/* ============ Hero: tree (replaces ramen bowl) ============ */
+.hm-hero-line { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.18; max-width: 820px; }
+.hm-hero-row { margin-top: 24px; }
+.hm-scene { width: min(420px, 82vw); margin: 32px auto 0; padding-bottom: 0; }
+.hm-tree { display: block; width: 100%; height: auto; overflow: visible; }
+.hm-tree .tr { fill: #2E4A3B; }
+.hm-tree .tr-gaps { fill: #F6F6F6; }
+.hm-tree-ground { fill: #2E4A3B; opacity: 0.85; }
+.hm-tree-reflect .tr { fill: #2E4A3B; opacity: 0.08; }
+.hm-tree-reflect .tr-gaps { fill: #F6F6F6; opacity: 1; }
+.hm-tree .tr-canopy { transform-box: view-box; transform-origin: 211px 300px; animation: tr-sway 6s ease-in-out infinite; }
+.hm-tree .tr-left, .hm-tree .tr-right, .hm-tree .tr-mid { transform-box: fill-box; transform-origin: center; }
+.hm-tree .tr-left { animation: tr-rustle 4.4s ease-in-out infinite; }
+.hm-tree .tr-right { animation: tr-rustle 5.2s ease-in-out -1.6s infinite; }
+.hm-tree .tr-mid { animation: tr-rustle 4.8s ease-in-out -0.8s infinite; }
+@keyframes tr-sway { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(0.8deg); } }
+@keyframes tr-rustle { 0%, 100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.015) translateY(-1.5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .hm-tree .tr-canopy, .hm-tree .tr-left, .hm-tree .tr-right, .hm-tree .tr-mid { animation: none; }
+}
