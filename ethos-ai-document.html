@@ -21,7 +21,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=DM+Sans:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261207d" />
+  <link rel="stylesheet" href="style.css?v=20261207f" />
 </head>
 
 <body class="has-side">
@@ -29,7 +29,15 @@
   <header>
     <nav>
       <a href="index.html" class="nav-home" aria-label="Samuel Do, home"><svg class="nav-mark" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#6E3A5E"/><path transform="translate(4.319 46.4) scale(0.041)" fill="#fff" d="M263 12Q199 12 151.0 -9.0Q103 -30 75.0 -68.0Q47 -106 41 -157H143Q148 -133 162.5 -113.0Q177 -93 202.5 -81.0Q228 -69 263 -69Q296 -69 317.5 -78.5Q339 -88 349.0 -104.5Q359 -121 359 -140Q359 -168 345.5 -182.5Q332 -197 305.5 -205.5Q279 -214 242 -221Q207 -227 174.5 -237.5Q142 -248 116.5 -264.0Q91 -280 76.0 -304.5Q61 -329 61 -365Q61 -408 84.0 -442.5Q107 -477 149.5 -496.5Q192 -516 250 -516Q334 -516 385.0 -476.0Q436 -436 445 -363H348Q344 -397 318.0 -415.5Q292 -434 249 -434Q206 -434 183.0 -417.0Q160 -400 160 -372Q160 -354 173.0 -340.0Q186 -326 211.5 -316.5Q237 -307 274 -299Q327 -289 369.0 -274.0Q411 -259 436.0 -230.0Q461 -201 461 -147Q462 -100 437.5 -64.0Q413 -28 368.5 -8.0Q324 12 263 12Z M803 12Q731 12 676.0 -22.5Q621 -57 590.5 -116.5Q560 -176 560 -252Q560 -329 590.5 -388.0Q621 -447 676.5 -481.5Q732 -516 804 -516Q863 -516 908.0 -492.5Q953 -469 978 -426V-720H1078V0H988L978 -78Q963 -55 939.0 -34.5Q915 -14 881.0 -1.0Q847 12 803 12ZM819 -75Q866 -75 902.0 -97.0Q938 -119 957.5 -159.0Q977 -199 977 -252Q977 -305 957.5 -344.5Q938 -384 902.0 -406.5Q866 -429 819 -429Q774 -429 738.0 -406.5Q702 -384 682.0 -344.5Q662 -305 662 -252Q662 -199 682.0 -159.0Q702 -119 738.0 -97.0Q774 -75 819 -75Z"/><circle class="nav-mark-dot" cx="54.52" cy="42.80" r="3.6" fill="#F4B9A0"/></svg></a>
-      <a href="index.html#work" aria-current="page">Work</a>
+      <div class="nav-work">
+        <a href="index.html#work" aria-current="page" class="nav-work-link" aria-haspopup="true">Work</a>
+        <div class="nav-sub" role="menu" aria-label="Case studies">
+          <a href="ethos-ai-document.html" aria-current="page"><span>Digital Contracting</span><small>Ethos Group</small></a>
+          <a href="ethos-deal-ops.html"><span>Deal Jacket Setup</span><small>Ethos Group</small></a>
+          <a href="viasat.html"><span>Homepage Strategy</span><small>Viasat</small></a>
+          <a href="sony.html"><span>Health &amp; Wellness Research</span><small>Sony</small></a>
+        </div>
+      </div>
       <a href="index.html#about">About</a>
       <a href="postcards.html">Postcards</a>
       <a href="https://drive.google.com/file/d/1pNOP9UovdJgGOwE_XWf5yPG-9vY4p8Fj/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
@@ -99,9 +107,7 @@
       <div class="cs-block" id="overview">
         <p class="cs-label">Overview</p>
         <h2 class="cs-headline">From zero to full market release: replacing the paper deal jacket.</h2>
-        <p>Behind every car sale is a folder of paperwork, the <strong>deal jacket</strong>, covering compliance, lender requirements, and signatures as it passes between finance and insurance (F&amp;I), accounting, and sales. I led product design for a brand-new product that turns that
-          process into one connected digital workflow, <strong>from the first concept through full market
-            release</strong> and the iterations after.</p>
+        <p>Every car sale comes with a folder of paperwork, the <strong>deal jacket</strong>. I led design on a new product that turns it into one connected digital workflow, <strong>from first concept through full market release</strong>.</p>
         <p class="cs-full-only">The goal wasn't simply to digitize documents. It was to help dealerships know whether a
           deal was actually ready to move forward.</p>
       </div>
@@ -135,9 +141,7 @@
         <div class="cs-block cs-full-only" id="industry">
           <p class="cs-label">Industry context</p>
           <h2 class="cs-headline">There's no such thing as a standard deal jacket.</h2>
-          <p>Every dealership relies on a set of forms that changes with the <strong>vehicle, customer, lender,
-              transaction type, state, and the store's own practices</strong>. One missing or outdated form can delay
-            funding or invalidate a deal.</p>
+          <p>Every dealership's forms change with the <strong>vehicle, customer, lender, state, and store</strong>. One missing form can delay funding or void a deal.</p>
           <p class="cs-full-only">Much of that knowledge lived in physical paperwork, disconnected systems, and people's
             heads.</p>
         </div>
@@ -145,8 +149,7 @@
         <div class="cs-block cs-full-only" id="userbase">
           <p class="cs-label">Userbase</p>
           <h2 class="cs-headline">One deal, three departments, three definitions of "done."</h2>
-          <p>This wasn't a document tool for one role. It's a shared workflow connecting departments with different
-            responsibilities and priorities.</p>
+          <p>One shared workflow for three departments with different jobs.</p>
           <div class="cs-users cs-users-3">
             <div class="cs-user-card">
               <span class="cs-user-type">Primary · Contracting</span>
@@ -170,8 +173,7 @@
         <div class="cs-block cs-full-only" id="role">
           <p class="cs-label">My role</p>
           <h2 class="cs-headline">I designed the interaction model around the AI, not the AI itself.</h2>
-          <p>Partnering with product and engineering, I owned how documents entered the system, how identification results
-            were shown, how users corrected mistakes, and how documents flowed into signing and the handoff to accounting.</p>
+          <p>I owned how documents <strong>enter the system</strong>, how the AI's results are <strong>shown</strong>, how users <strong>fix mistakes</strong>, and how documents move to signing and accounting.</p>
           <ul>
             <li>Problem framing and workflow architecture</li>
             <li>Information architecture and interaction design</li>
@@ -185,13 +187,10 @@
         <div class="cs-block" id="problem">
           <p class="cs-label">The problem</p>
           <h2 class="cs-headline">Automate the paperwork without taking away control.</h2>
-          <p>Employees needed to know which documents were <strong>required</strong>, whether the right version was
-            <strong>present</strong>, what was still <strong>missing</strong>, and what was <strong>ready to hand off</strong>.
-          </p>
+          <p>Teams needed to know what's <strong>required</strong>, what's <strong>missing</strong>, and what's <strong>ready to hand off</strong>.</p>
           <div class="cs-callout">
             <span class="cs-callout-label">The tension</span>
-            <p>Automation could remove repetitive work, but in a process where one mistake can delay or invalidate a deal,
-              users couldn't be asked to blindly trust it.</p>
+            <p>Automation could save time, but one mistake can stall a deal, so users couldn't be asked to trust it blindly.</p>
           </div>
         </div>
 
@@ -239,8 +238,7 @@
         <div class="cs-block cs-full-only" id="approach">
           <p class="cs-label">Design approach</p>
           <h2 class="cs-headline">I started by understanding the deal, not designing the screen.</h2>
-          <p>I mapped how documents move through a dealership and how each role touches the same deal. That separated
-            the workflow users see from the rules the system had to manage underneath.</p>
+          <p>I mapped how documents move through a dealership and how each role touches the deal, separating <strong>what users see</strong> from <strong>the rules underneath</strong>.</p>
           <p class="cs-full-only">The system had to know a dealership's paperwork before it could automate anything, so we built around a Forms Library: one place for every form a store uses. Everything else, from requirements to AI identification, builds on it.</p>
           <div class="cs-concepts cs-full-only">
             <img src="images/ethos/early-concept-1.webp" class="cs-shot" alt="Early concept wireframe: deal progress, status counts, and checklist" loading="lazy">
@@ -254,8 +252,8 @@
         <div class="cs-block" id="evolution">
           <p class="cs-label">Evolution</p>
           <h2 class="cs-headline">From organizing documents to completing deals.</h2>
-          <p>The north star never changed: help every role know when a deal is <strong>ready to move forward</strong>, compliant and complete, before it's passed to the next step.</p>
-          <p>The first release centered on documents: getting them uploaded, identified, and organized. Better document management alone didn't answer that question, so the product grew toward connecting each document to what the deal requires.</p>
+          <p>The goal never changed: help every role know <strong>when a deal is ready to move forward</strong>.</p>
+          <p>The first release focused on organizing documents. That alone didn't answer the question, so the product grew toward tying each document to what the deal requires.</p>
           <div class="cs-compare">
             <div class="cs-compare-card">
               <span class="cs-pill is-bad">Before</span>
@@ -330,7 +328,7 @@
         <div class="cs-block" id="pushback">
           <p class="cs-label">What shipping taught us</p>
           <h2 class="cs-headline">Detecting a problem isn't the same as helping someone fix it.</h2>
-          <p>As the product grew, "Needs Review" became a catch-all. Serious problems, like mismatched details, sat in the same list as routine checks and duplicate uploads.</p>
+          <p>As the product grew, <strong>"Needs Review" became a catch-all</strong>, mixing serious problems with routine checks.</p>
           <div class="cs-callout">
             <span class="cs-callout-label">But wait…</span>
             <p>Research showed users focused on <strong>"Missing"</strong>, while other unresolved issues were easy to
@@ -427,11 +425,7 @@
         <div class="cs-block" id="outcome">
           <p class="cs-label">Outcome</p>
           <h2 class="cs-headline">From a new idea to the way dealerships close deals.</h2>
-          <p>The product now covers identifying, organizing, validating, signing, and delivering a deal's documents.
-            Six months after its March 2026 full market release, it was live at <strong>89 dealerships</strong>,
-            with 51 more in setup, and <strong>52 were running 90%+ of their deals through it</strong>. Its AI identification is
-            patent approved. Dealerships reported that cleaning up a deal's paperwork dropped to minutes, with some deals
-            funding within hours of the customer leaving.</p>
+          <p>The product now handles a deal's documents end to end. Six months after release it was live at <strong>89 dealerships</strong>, with <strong>52 running 90%+ of their deals through it</strong>. Some deals now fund within hours of the customer leaving.</p>
           <!-- TODO Samuel: quotes need approval; kept anonymous (role only, no dealership names) -->
           <div class="cs-quotes">
             <blockquote class="cs-quote">
@@ -470,7 +464,7 @@
     <p>© 2026 Samuel Do</p>
   </footer>
 
-  <script src="case-study.js?v=20261207d"></script>
+  <script src="case-study.js?v=20261207f"></script>
 
 </body>
 
