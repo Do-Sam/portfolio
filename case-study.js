@@ -126,12 +126,42 @@
   function open(block) {
     lastFocus = document.activeElement;
     body.innerHTML = '';
-    const copy = block.cloneNode(true);
-    if (copy.tagName === 'IMG') {
-      copy.className = 'cs-lightbox-shot';
-      copy.removeAttribute('loading');
+    const annot = block.tagName === 'IMG' ? block.closest('.cs-annot') : null;
+    if (annot) {
+      // Annotated screenshot: bring the numbered pins and notes along
+      const wrap = document.createElement('div');
+      wrap.className = 'cs-lb-annot';
+      const a = annot.cloneNode(true);
+      const img = a.querySelector('img');
+      img.className = 'cs-lightbox-shot'; img.removeAttribute('loading'); img.removeAttribute('tabindex'); img.removeAttribute('role');
+      wrap.appendChild(a);
+      const src = annot.nextElementSibling;
+      let n = null;
+      if (src && src.classList.contains('cs-notes')) { n = src.cloneNode(true); wrap.appendChild(n); }
+      body.appendChild(wrap);
+      const pins = a.querySelectorAll('.cs-pin');
+      const set = function (k) {
+        pins.forEach(function (p) { p.classList.toggle('is-active', p.dataset.pin === k); });
+        if (n) n.querySelectorAll('li').forEach(function (li) { li.classList.toggle('is-active', li.dataset.pin === k); });
+      };
+      pins.forEach(function (p) {
+        p.addEventListener('click', function (e) { e.stopPropagation(); set(p.dataset.pin); });
+        p.addEventListener('mouseenter', function () { set(p.dataset.pin); });
+      });
+      if (n) n.querySelectorAll('li').forEach(function (li) {
+        li.addEventListener('click', function () { set(li.dataset.pin); });
+        li.addEventListener('mouseenter', function () { set(li.dataset.pin); });
+      });
+      const cur = annot.querySelector('.cs-pin.is-active') || pins[0];
+      if (cur) set(cur.dataset.pin);
+    } else {
+      const copy = block.cloneNode(true);
+      if (copy.tagName === 'IMG') {
+        copy.className = 'cs-lightbox-shot';
+        copy.removeAttribute('loading');
+      }
+      body.appendChild(copy);
     }
-    body.appendChild(copy);
     overlay.hidden = false;
     document.documentElement.classList.add('cs-no-scroll');
     requestAnimationFrame(function () { overlay.classList.add('is-open'); });

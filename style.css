@@ -3533,3 +3533,16 @@ header, main, footer, .hm main { max-width: 1376px; }
 @media (min-width: 861px) {
   .hm-dots { right: max(10px, calc((100vw - 1280px) / 2 - 40px)); }
 }
+
+/* Larger lightbox on big screens + annotated view */
+.cs-lightbox { padding: 2vh 2vw; }
+.cs-lightbox-panel { max-width: min(1760px, 96vw); padding: 56px 40px 40px; }
+.cs-lightbox .cs-compare-card { padding: 28px; }
+.cs-lb-annot { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+.cs-lb-annot .cs-annot { margin: 0; }
+.cs-lb-annot .cs-notes { margin: 0; position: sticky; top: 0; }
+.cs-lb-annot .cs-notes li { font-size: 16px; }
+@media (max-width: 1000px) {
+  .cs-lb-annot { grid-template-columns: 1fr; }
+  .cs-lb-annot .cs-notes { position: static; }
+}
