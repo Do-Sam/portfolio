@@ -3284,10 +3284,7 @@ body.pcw-page { background: #F6F6F6; }
 
 /* Site-wide sidebar (same as Postcards) */
 body.has-side { background: #F6F6F6; }
-@media (min-width: 821px) {
-  body.has-side { padding-left: 180px; }
-  body.has-side main { padding-top: 24px; }
-}
+
 body.has-side .hm-hero { border-top: 0; }
 body.has-side main > :first-child { border-top: 0; }
 
@@ -3307,3 +3304,8 @@ body.has-side main > :first-child { border-top: 0; }
   .pcw-page .pcw-photos { grid-auto-rows: 130px; }
   .pcw-page .pcw-books { padding-top: 24px; }
 }
+
+/* Back to the top header nav (Dec 6): Postcards board sits under it */
+nav a[aria-current="page"] { color: var(--accent); }
+.pcw-page .pcw-wrap { margin: 24px auto 0; max-width: 1080px; padding: 0 48px; }
+@media (max-width: 720px) { .pcw-page .pcw-wrap { padding: 0; margin-top: 8px; } }
