@@ -3849,3 +3849,13 @@ nav .nav-work-link:hover { opacity: 1; color: var(--accent); }
 @media (max-width: 720px) {
   .cs-gate-alt button, .cs-gate-alt a { display: inline-block; padding: 10px 6px; margin: -10px -2px; }
 }
+
+/* Home: each project fits in one screen (collage sized by viewport height) */
+@media (min-width: 861px) {
+  .hm-project { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; padding: 40px 0; }
+  .hm-card { align-items: center; }
+  .hm-collage, .hm-cover { width: 100%; max-width: max(420px, calc(100svh - 250px)); justify-self: end; }
+}
+@media (min-width: 1200px) {
+  .hm-project { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 80px; }
+}
