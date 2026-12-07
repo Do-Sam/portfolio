@@ -21,7 +21,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=DM+Sans:wght@400;500&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261206h" />
+    <link rel="stylesheet" href="style.css?v=20261206i" />
 </head>
 
 <body class="pcw-page has-side">
@@ -138,30 +138,6 @@
                 review: "Placeholder review. Rich, cloudy broth that clearly simmered for hours. The chashu fell apart the second my chopsticks touched it. Would happily wait in line again."
             },
             {
-                title: "Rattlesnake Ledge",
-                category: "Hikes",
-                image: "https://placehold.co/1000x667/EDE9E3/8a8578?text=Landscape",
-                orientation: "landscape",
-                date: "May 2026",
-                location: "North Bend, WA",
-                tape: "2",
-                rating: "9.2",
-                stamp: "Would recommend",
-                review: "Placeholder review. Short but steep. The payoff at the top is a wide-open view of the reservoir that makes the burning calves worth it. Go early to beat the crowd."
-            },
-            {
-                title: "Wingspan",
-                category: "Games",
-                image: "https://placehold.co/1000x667/EDE9E3/8a8578?text=Landscape",
-                orientation: "landscape",
-                date: "February 2026",
-                location: "Game night",
-                tape: "3",
-                rating: "7.1",
-                stamp: "Would return",
-                review: "Placeholder review. Beautiful engine-builder that somehow makes collecting birds feel strategic and tense. The component quality is unreal. Lost by two points and immediately wanted a rematch."
-            },
-            {
                 title: "Overhead Brunch",
                 category: "Food",
                 image: "https://placehold.co/800x1000/EDE9E3/8a8578?text=Portrait",
@@ -173,30 +149,16 @@
                 stamp: "Would return",
                 review: "Placeholder review. The classic overhead phone shot for a reason. Everything on the table photographed better than it had any right to, and tasted even better."
             },
-            {
-                title: "Danbo Troll",
-                category: "Hikes",
-                image: "https://placehold.co/1000x667/EDE9E3/8a8578?text=Landscape",
-                orientation: "landscape",
-                date: "June 2026",
-                location: "Issaquah, WA",
-                tape: "1",
-                rating: "8.4",
-                stamp: "Would recommend",
-                review: "Placeholder review. Watched the paragliders launch off the top while eating a sandwich. Worth the climb for the people-watching alone."
-            },
-            {
-                title: "Catan",
-                category: "Games",
-                image: "https://placehold.co/800x1000/EDE9E3/8a8578?text=Portrait",
-                orientation: "portrait",
-                date: "January 2026",
-                location: "Game night",
-                tape: "3",
-                rating: "7.1",
-                stamp: "Overrated tbh",
-                review: "Placeholder review. A classic for a reason. Ended three friendships and started two alliances. The robber is a menace and I mean that as a compliment."
-            }
+            {"title": "Rattlesnake Ledge", "category": "Pictures", "image": "images/pictures/rattlesnake-ledge.webp", "orientation": "portrait", "date": "", "location": "North Bend, WA", "tape": "1"},
+            {"title": "Rue Surcouf at night", "category": "Pictures", "image": "images/pictures/paris-night.webp", "orientation": "landscape", "date": "", "location": "Paris, France", "tape": "2"},
+            {"title": "Villo! bikes", "category": "Pictures", "image": "images/pictures/brussels-villo.webp", "orientation": "portrait", "date": "", "location": "Brussels, Belgium", "tape": "3"},
+            {"title": "Leidsestraat", "category": "Pictures", "image": "images/pictures/leidsestraat.webp", "orientation": "portrait", "date": "", "location": "Amsterdam, Netherlands", "tape": "1"},
+            {"title": "Pegasus Books", "category": "Pictures", "image": "images/pictures/pegasus-books.webp", "orientation": "landscape", "date": "", "location": "Oakland, CA", "tape": "2"},
+            {"title": "Doi Inthanon", "category": "Pictures", "image": "images/pictures/doi-inthanon.webp", "orientation": "portrait", "date": "", "location": "Chiang Mai, Thailand", "tape": "3"},
+            {"title": "Starfield Library", "category": "Pictures", "image": "images/pictures/starfield-library.webp", "orientation": "portrait", "date": "", "location": "Seoul, South Korea", "tape": "1"},
+            {"title": "Wat Arun at night", "category": "Pictures", "image": "images/pictures/wat-arun.webp", "orientation": "landscape", "date": "", "location": "Bangkok, Thailand", "tape": "2"},
+            {"title": "Kiyomizu-dera", "category": "Pictures", "image": "images/pictures/kiyomizu-dera.webp", "orientation": "landscape", "date": "", "location": "Kyoto, Japan", "tape": "3"},
+            {"title": "Cat in a bag", "category": "Pictures", "image": "images/pictures/cat-in-bag.webp", "orientation": "portrait", "date": "", "location": "Home", "tape": "1"}
         ];
 
         // Recent reading (covers in images/reading/)
@@ -265,13 +227,14 @@
             modalCategory.textContent = entry.category === 'Food' ? 'Food' : 'Pictures';
             modalTitle.textContent = entry.title;
             modalDate.textContent = entry.date;
+            modalDate.parentElement.style.display = entry.date ? '' : 'none';
             modalLocation.textContent = entry.location;
-            modalReview.textContent = entry.review;
+            modalReview.textContent = entry.review || '';
             document.getElementById('pcModalRating').textContent = entry.rating || '';
-            document.getElementById('pcModalRatingRow').hidden = entry.category !== 'Food';
+            document.getElementById('pcModalRatingRow').style.display = entry.category === 'Food' ? '' : 'none';
             const stamp = document.getElementById('pcModalStamp');
             stamp.textContent = entry.stamp || '';
-            stamp.hidden = entry.category !== 'Food';
+            stamp.style.display = entry.category === 'Food' ? '' : 'none';
         }
 
         function openModal(i) {

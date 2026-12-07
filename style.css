@@ -3463,3 +3463,4 @@ html.hm-jump { scroll-behavior: auto !important; scroll-snap-type: none !importa
 header { padding-bottom: 0; }
 header > nav { padding-bottom: 28px; border-bottom: 1px solid #E2E2E4; }
 .pcw-book img { border-radius: 2px 4px 4px 2px; }
+.pc-modal-image img { max-height: 72vh; width: auto; max-width: 100%; margin: 0 auto; display: block; }
