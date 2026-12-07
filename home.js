@@ -195,13 +195,23 @@
       px(b, x, y, c);
     }
   }
-  // Moon
-  [[36,10,2],[35,11,1],[34,12,1],[34,13,1],[34,14,1],[35,15,1],[36,16,2]].forEach(function (m) { rect(b, m[0], m[1], m[2], 1, '#F6DFA0'); });
-  rect(b, 38, 16, 1, 1, '#F6DFA0'); rect(b, 37, 9, 1, 1, '#F6DFA0');
+  // Moon: a full crescent with a soft dithered halo
+  const mcx = 38, mcy = 15, mr = 7;
+  for (let y = mcy - 12; y <= mcy + 12; y++) for (let x = mcx - 12; x <= mcx + 12; x++) {
+    const d = Math.hypot(x - mcx, y - mcy);
+    if (d > mr && d < mr + 5 && (x + y) % 2 === 0) { b.fillStyle = 'rgba(246,223,160,' + (0.28 - (d - mr) * 0.05) + ')'; b.fillRect(x, y, 1, 1); }
+  }
+  for (let y = mcy - mr; y <= mcy + mr; y++) for (let x = mcx - mr; x <= mcx + mr; x++) {
+    const inMoon = Math.hypot(x - mcx, y - mcy) <= mr;
+    const inBite = Math.hypot(x - (mcx + 4), y - (mcy - 2)) <= mr - 1;
+    if (inMoon && !inBite) px(b, x, y, '#F6DFA0');
+    else if (inMoon) px(b, x, y, 'rgba(246,223,160,0.12)');
+  }
+  px(b, mcx - 4, mcy + 1, '#E2C27E'); px(b, mcx - 3, mcy + 4, '#E2C27E');
 
   // Stars (kept for twinkling)
   const stars = [];
-  for (let k = 0; k < 46; k++) stars.push([Math.floor(rnd() * W), Math.floor(rnd() * 34), rnd()]);
+  for (let k = 0; k < 46; k++) { const sx = Math.floor(rnd() * W), sy = Math.floor(rnd() * 34), sp = rnd(); if (Math.hypot(sx - 38, sy - 15) > 13) stars.push([sx, sy, sp]); }
 
   // Mount Rainier
   const mx = 176;
@@ -283,6 +293,10 @@
   const birdUp = ['#...#', '.#.#.', '..#..'];
   const birdDn = ['.....', '.###.', '#.#.#'];
 
+  const carMap = ['....######....', '...#wwww#ww#..', '.############.', '#############h', 't############.', '..oo......oo..'];
+  const carColors = ['#7B4A6E', '#3E6B6A', '#C46A4E', '#4B5A8A'];
+  let car = null, nextCar = 60;
+
   let t = 0, visitor = null, next = 'raccoon', last = 0;
   const steam = [];
 
@@ -314,6 +328,30 @@
       const s = steam[i]; s.life++; s.y -= 0.5; s.x += Math.sin((s.life + i) * 0.5) * 0.35;
       if (s.life > 22) { steam.splice(i, 1); continue; }
       ctx.fillStyle = 'rgba(230,220,240,' + (0.5 - s.life / 50) + ')'; ctx.fillRect(Math.round(s.x), Math.round(s.y), 1, 1);
+    }
+    // car driving by
+    if (!car && !reduce && --nextCar <= 0) {
+      const ltr = Math.random() < 0.5;
+      car = { x: ltr ? -16 : W + 2, v: ltr ? 2.4 : -2.4, col: carColors[Math.floor(Math.random() * carColors.length)] };
+    }
+    if (car) {
+      car.x += car.v;
+      const flip = car.v < 0, cy = 83;
+      // headlight beam
+      for (let k = 1; k < 16; k++) for (let j = -Math.floor(k / 4); j <= Math.floor(k / 4); j++) {
+        if ((k + j) % 2) continue;
+        const bx = flip ? car.x - k : car.x + 13 + k;
+        ctx.fillStyle = 'rgba(255,226,150,' + (0.32 - k * 0.018) + ')'; ctx.fillRect(Math.round(bx), cy + 3 + j, 1, 1);
+      }
+      carMap.forEach(function (row, ry) {
+        [...row].forEach(function (ch, rx) {
+          if (ch === '.') return;
+          const xx = flip ? car.x + (row.length - 1 - rx) : car.x + rx;
+          ctx.fillStyle = ch === 'w' ? '#FFE3A1' : ch === 'h' ? '#FFF2C4' : ch === 't' ? '#FF5A4E' : ch === 'o' ? '#0F0C1C' : car.col;
+          ctx.fillRect(Math.round(xx), cy + ry, 1, 1);
+        });
+      });
+      if (car.x < -20 || car.x > W + 20) { car = null; nextCar = 70 + Math.floor(Math.random() * 60); }
     }
     // visitor
     if (visitor) {
