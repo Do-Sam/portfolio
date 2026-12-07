@@ -3425,3 +3425,9 @@ nav a[aria-current="page"] { color: var(--accent); }
 .hm-project:hover .hc-tile img { transform: translateY(-3px); }
 @media (max-width: 860px) { .hm-collage { order: -1; } }
 @media (prefers-reduced-motion: reduce) { .hm-collage, .hc-top img, .hc-tile img { transition: none; } }
+/* Collage v2: zoomed crops that bleed off the panel edge (more legible) */
+.hc-top { aspect-ratio: 16 / 10; }
+.hc-top img, .hc-tile img { width: auto; height: auto; aspect-ratio: auto; object-fit: initial; right: auto; bottom: auto; border-radius: 8px 0 0 0; }
+.hc-top img { left: 7%; top: 10%; width: 100%; }
+.hc-tile img { left: 10%; top: 13%; width: 105%; }
+.hm-project:hover .hc-top img { transform: translate(-6px, -4px); }
