@@ -70,7 +70,7 @@
       <div class="cs-statement-right">
         <div class="cs-detail-row">
           <span class="cs-detail-label">Timeframe</span>
-          <span class="cs-detail-value">2023 — Present<br />Full market release: March 2026</span>
+          <span class="cs-detail-value">2023 — Present<br />Pilot: mid-2025<br />Full market release: March 2026</span>
         </div>
         <div class="cs-detail-row">
           <span class="cs-detail-label">Context</span>
@@ -98,13 +98,13 @@
         <div class="cs-index" role="navigation" aria-label="Sections">
           <a href="#overview">Overview</a>
           <a href="#impact" data-full-only>Impact</a>
-          <a href="#industry" data-full-only>Industry</a>
+          <a href="#industry" data-full-only>Context</a>
           <a href="#userbase" data-full-only>Userbase</a>
           <a href="#problem">Problem</a>
           <a href="#approach" data-gated data-full-only>Approach</a>
-          <a href="#evolution" data-gated>Evolution</a>
+          <a href="#evolution" data-gated>Key decision</a>
           <a href="#features" data-gated>Key Features</a>
-          <a href="#pushback" data-gated>Pushback</a>
+          <a href="#pushback" data-gated>After launch</a>
           <a href="#outcome" data-gated>Outcome</a>
         </div>
       </aside>
@@ -148,14 +148,14 @@
             <span class="cs-stat-label">forms configured in the Forms Library</span>
           </div>
         </div>
-        <p class="cs-footnote">Full market release March 2026. Figures as of September 2026.</p>
+        <p class="cs-footnote">Pilot mid-2025. Full market release March 2026. Figures as of September 2026.</p>
       </div>
 
 
         <div class="cs-block cs-full-only" id="industry">
-          <p class="cs-label">Industry context</p>
+          <p class="cs-label">Context</p>
           <h2 class="cs-headline">There's no such thing as a standard deal jacket.</h2>
-          <p>Every dealership's forms change with the <strong>vehicle, customer, lender, state, and store</strong>. One missing form can delay funding or void a deal.</p>
+          <p>Every dealership's forms change with the <strong>vehicle, customer, lender, state, and store</strong>.</p>
           <p class="cs-full-only">Much of that knowledge lived in physical paperwork, disconnected systems, and people's
             heads.</p>
         </div>
@@ -199,7 +199,7 @@
         </div>
 
         <div class="cs-block" id="problem">
-          <p class="cs-label">The problem</p>
+          <p class="cs-label">Constraints</p>
           <h2 class="cs-headline">Automate the paperwork without taking away control.</h2>
           <p>Teams needed to know what's <strong>required</strong>, what's <strong>missing</strong>, and what's <strong>ready to hand off</strong>.</p>
           <div class="cs-callout">
@@ -254,7 +254,7 @@
           <p class="cs-label">Design approach</p>
           <h2 class="cs-headline">I started by understanding the deal, not designing the screen.</h2>
           <p>I mapped how documents move through a dealership and how each role touches the deal, separating <strong>what users see</strong> from <strong>the rules underneath</strong>.</p>
-          <p class="cs-full-only">The system had to know a dealership's paperwork before it could automate anything, so we built around a Forms Library: one place for every form a store uses. Everything else, from requirements to AI identification, builds on it.</p>
+          <p class="cs-full-only">The system had to know a dealership's paperwork before it could automate anything, so the team built the platform around a Forms Library: one place for every form a store uses. Everything else, from requirements to AI identification, builds on it.</p>
           <div class="cs-concepts cs-full-only">
             <img src="images/ethos/early-concept-1.webp" class="cs-shot" alt="Early concept wireframe: deal progress, status counts, and checklist" loading="lazy">
             <img src="images/ethos/early-concept-2.webp" class="cs-shot" alt="Early concept wireframe: completed documents state" loading="lazy">
@@ -265,10 +265,9 @@
 
         <!-- Evolution: before -> after (carousel visuals go in each card later) -->
         <div class="cs-block" id="evolution">
-          <p class="cs-label">Evolution</p>
+          <p class="cs-label">Key decision · My call</p>
           <h2 class="cs-headline">From organizing documents to completing deals.</h2>
-          <p>The goal never changed: help every role know <strong>when a deal is ready to move forward</strong>.</p>
-          <p>The first release focused on organizing documents. That alone didn't answer the question, so the product grew toward tying each document to what the deal requires.</p>
+          <p>The first version organized documents well, but users still had to work out for themselves whether a deal was complete. <strong>I pushed to make the deal, not the document, the center of the product</strong>: tie each document to what that deal requires.</p>
           <div class="cs-compare">
             <div class="cs-compare-card">
               <span class="cs-pill is-bad">Before</span>
@@ -312,19 +311,18 @@
             <div class="cs-feature-panels">
               <div class="cs-feature-panel is-active" role="tabpanel">
                 <p>Patent-approved AI identification recognizes uploaded paperwork and files it into the deal automatically,
-                  so routine documents need no manual sorting. By mid-2025 it had already organized <strong>11K
-                    deals</strong>.</p>
+                  so routine documents need no manual sorting.</p>
                 <img src="images/ethos/smart-identify.webp" class="cs-shot" alt="A combined PDF split into separate documents, each tagged by AI identification" loading="lazy">
                 <p class="cs-shot-caption">A 21-page upload, split and labeled by document type automatically.</p>
               </div>
               <div class="cs-feature-panel" role="tabpanel" hidden>
-                <p>When the AI isn't sure, or a document has a problem, users can see what's wrong and fix it: relabel a document, resolve mismatched details, or replace a document. Each correction improves future
+                <p>Rather than letting the AI file everything silently, <strong>I pushed for a review path</strong>. When the AI isn't sure, or a document has a problem, users can see what's wrong and fix it: relabel a document, resolve mismatched details, or replace a document. Each correction improves future
                   identification.</p>
                 <img src="images/ethos/review-document-view.webp" class="cs-shot" alt="Document view with a Needs Review group and documents marked Not Found" loading="lazy">
                 <p class="cs-shot-caption">Documents that need attention surface in their own group, with missing ones marked Not Found.</p>
               </div>
               <div class="cs-feature-panel" role="tabpanel" hidden>
-                <p>A dealership's forms live in one place, and everything else in setup builds on them. Dealerships have configured <strong>37K+ forms</strong>.</p>
+                <p>A dealership's forms live in one place, and everything else in setup builds on them.</p>
                 <img src="images/ethos/forms-library.webp" class="cs-shot" alt="Forms Library listing a dealership's forms and grouped variants" loading="lazy">
                 <p class="cs-shot-caption">Every form a store uses, with related variants grouped together.</p>
               </div>
@@ -341,7 +339,7 @@
         </div>
 
         <div class="cs-block" id="pushback">
-          <p class="cs-label">What shipping taught us</p>
+          <p class="cs-label">After launch</p>
           <h2 class="cs-headline">Detecting a problem isn't the same as helping someone fix it.</h2>
           <p>As the product grew, <strong>"Needs Review" became a catch-all</strong>, mixing serious problems with routine checks.</p>
           <div class="cs-callout">
@@ -351,7 +349,7 @@
           </div>
           <div class="cs-callout">
             <span class="cs-callout-label">The reframe</span>
-            <p>We shifted from "what state is this in?" to <strong>what happens next, who owns it, and can the deal safely
+            <p>I pushed to split the catch-all into issues by urgency and owner, shifting the question from "what state is this in?" to <strong>what happens next, who owns it, and can the deal safely
                 proceed?</strong></p>
           </div>
           <p class="cs-full-only">It's the clearest example of how my thinking evolved: design, ship, observe how the
@@ -437,9 +435,9 @@
         </div>
 
         <div class="cs-block" id="outcome">
-          <p class="cs-label">Outcome</p>
+          <p class="cs-label">Impact &amp; reflection</p>
           <h2 class="cs-headline">From a new idea to the way dealerships close deals.</h2>
-          <p>The product now handles a deal's documents end to end. Six months after release it was live at <strong>89 dealerships</strong>, with <strong>52 running 90%+ of their deals through it</strong>. Some deals now fund within hours of the customer leaving.</p>
+          <p>The product now handles a deal's documents end to end. Six months after full release, <strong>52 live stores were running 90%+ of their deals through it</strong>. Some deals now fund within hours of the customer leaving.</p>
           <!-- TODO Samuel: quotes need approval; kept anonymous (role only, no dealership names) -->
           <div class="cs-quotes">
             <blockquote class="cs-quote">
