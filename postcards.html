@@ -142,30 +142,9 @@
         //  tape: "1", "2", or "3"  (varies the tape color)
         // ============================================
         const postcards = [
-            {
-                title: "Tonkotsu Ramen",
-                category: "Food",
-                image: "https://placehold.co/800x1000/EDE9E3/8a8578?text=Portrait",
-                orientation: "portrait",
-                date: "March 2026",
-                location: "Seattle, WA",
-                tape: "1",
-                rating: "8.3",
-                stamp: "Would return",
-                review: "Placeholder review. Rich, cloudy broth that clearly simmered for hours. The chashu fell apart the second my chopsticks touched it. Would happily wait in line again."
-            },
-            {
-                title: "Overhead Brunch",
-                category: "Food",
-                image: "https://placehold.co/800x1000/EDE9E3/8a8578?text=Portrait",
-                orientation: "portrait",
-                date: "April 2026",
-                location: "Capitol Hill",
-                tape: "2",
-                rating: "8.9",
-                stamp: "Would return",
-                review: "Placeholder review. The classic overhead phone shot for a reason. Everything on the table photographed better than it had any right to, and tasted even better."
-            },
+            {"title": "HK BBQ Master", "category": "Food", "image": "images/food/hk-bbq-master.webp", "orientation": "portrait", "date": "", "location": "Richmond, BC", "tape": "1", "rating": "", "stamp": "", "review": ""},
+            {"title": "Diamond Bay", "category": "Food", "image": "images/food/diamond-bay.webp", "orientation": "portrait", "date": "", "location": "Seattle, WA", "tape": "2", "rating": "", "stamp": "", "review": ""},
+            {"title": "Goldee's BBQ", "category": "Food", "image": "images/food/goldees-bbq.webp", "orientation": "portrait", "date": "", "location": "Dallas, TX", "tape": "3", "rating": "", "stamp": "", "review": ""},
             {"title": "Rattlesnake Ledge", "category": "Pictures", "image": "images/pictures/rattlesnake-ledge.webp", "orientation": "portrait", "date": "March 28, 2026", "location": "North Bend, WA", "tape": "1"},
             {"title": "Rue Surcouf at night", "category": "Pictures", "image": "images/pictures/paris-night.webp", "orientation": "landscape", "date": "November 2024", "location": "Paris, France", "tape": "2"},
             {"title": "Villo! bikes", "category": "Pictures", "image": "images/pictures/brussels-villo.webp", "orientation": "portrait", "date": "November 2024", "location": "Brussels, Belgium", "tape": "3"},
@@ -211,7 +190,7 @@
                 const li = document.createElement('li');
                 li.innerHTML = '<button type="button" class="pcw-row">' +
                     '<span class="pcw-row-text"><span class="pcw-row-title">' + entry.title + '</span>' +
-                    '<span class="pcw-row-sub">' + entry.location + ' &middot; ' + entry.rating + '/10 &middot; ' + entry.date + '</span></span>' +
+                    '<span class="pcw-row-sub">' + [entry.location, entry.rating ? entry.rating + '/10' : '', entry.date].filter(Boolean).join(' &middot; ') + '</span></span>' +
                     '<span class="pcw-row-arrow" aria-hidden="true">&#8599;</span></button>';
                 li.querySelector('button').addEventListener('click', () => openModal(i));
                 foodEl.appendChild(li);
@@ -249,10 +228,10 @@
             modalLocation.textContent = entry.location;
             modalReview.textContent = entry.review || '';
             document.getElementById('pcModalRating').textContent = entry.rating || '';
-            document.getElementById('pcModalRatingRow').style.display = entry.category === 'Food' ? '' : 'none';
+            document.getElementById('pcModalRatingRow').style.display = entry.category === 'Food' && entry.rating ? '' : 'none';
             const stamp = document.getElementById('pcModalStamp');
             stamp.textContent = entry.stamp || '';
-            stamp.style.display = entry.category === 'Food' ? '' : 'none';
+            stamp.style.display = entry.category === 'Food' && entry.stamp ? '' : 'none';
         }
 
         function openModal(i) {
